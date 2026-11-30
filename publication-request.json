@@ -1,0 +1,18 @@
+{
+  "package-id": "de.gematik.erezept-workflow.r4",
+  "name": "E-Rezept Workflow",
+  "version": "1.6.5",
+  "path": "https://gematik.de/fhir/erp/1.6.5",
+  "status": "release",
+  "mode": "milestone",
+  "sequence": "E-Rezept",
+  "desc": "Dieser IG Beschreibt Datenmodelle für den E-Rezept-Fachdienst",
+  "first": true,
+  "title" : "E-Rezept Workflow",
+  "registry-description" : "Implementation Guide E-Rezept Workflow",
+  "registry-country" : "DE",
+  "registry-authority" : "gematik GmbH",
+  "category" : "gematik",
+  "ci-build": "https://gematik.de/fhir/erp/build",
+  "introduction" : "Dieser IG Beschreibt Datenmodelle für den E-Rezept-Fachdienst"
+}
