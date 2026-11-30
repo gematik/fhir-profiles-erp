@@ -59,6 +59,7 @@ parameters:
   show-inherited-invariants: true
   excludettl: true
   i18n-default-lang: de
+  bundle-references-resolve: false
 
   # Canonical URLs (mit Unterstrich) weichen bewusst von den Resource-IDs (mit Bindestrich) ab
   special-url:
