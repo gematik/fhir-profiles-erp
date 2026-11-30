@@ -66,3 +66,11 @@ Konnte nicht bestätigen, dass die angegebenen Codes im ValueSet 'UCUM Codes'%
 The slice definition for Signature.type has a maximum of 1%
 The Implementation Guide contains no explicitly linked examples for this profile
 The html source does not contain the publish box%
+%html source is not well formed: Found "</p>" expecting "</div>"%
+%html source is not well formed: Found "</div>" expecting "</h2>"%
+%html source is not well formed: Found "</div>" expecting "</body>"%
+%html source has duplicate element ids: root. An id must be unique in a page%
+%page has more than one top level heading: <h2> (no text) is at the same level as the first heading on the page%
+%html source has duplicate element ids: docref_v2-to-docref_v1,entity_docref_v1,entity_docref_v2,link_docref_v2_docref_v1%
+%html source is not well formed: Found "</a>" expecting "</img>"%
+%http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.0 is deprecated%

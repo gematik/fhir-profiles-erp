@@ -7,7 +7,7 @@ Usage: #example
 * contained[+] = MedicationHydrocortison
 * contained[+] = MedicationDexpanthenol
 // Arzneimittelkategorie
-* extension[drugCategory].valueCoding = EPADrugCategoryCS#00
+* extension[drugCategory].valueCoding = $ePADrugCategoryCS#00
 
 //MedicationType
 * extension[type].valueCoding = $sct#1208954007 "Extemporaneous preparation (product)"

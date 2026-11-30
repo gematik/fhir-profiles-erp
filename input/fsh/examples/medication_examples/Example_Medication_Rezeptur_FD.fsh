@@ -8,7 +8,7 @@ Usage: #example
 * contained[+] = MedicationDexpanthenol-FD
 
 // Extensions
-* extension[drugCategory].valueCoding = EPADrugCategoryCS#00
+* extension[drugCategory].valueCoding = $ePADrugCategoryCS#00
 * extension[manufacturingInstructions].valueString = "Bitte kühl zubereiten und lagern."
 * extension[packaging].valueString = "Tube"
 * extension[isVaccine].valueBoolean = false
