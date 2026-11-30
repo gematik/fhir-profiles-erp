@@ -1,6 +1,7 @@
 Instance: ExampleOperationActivateParametersInput
 InstanceOf: Parameters
 Title: "Example Activate operation input parameters"
+Description: "Beispiel für die Eingabeparameter der $activate-Operation mit dem QES-signierten E-Rezept"
 Usage: #example
 * parameter[+].name = "ePrescription"
 * parameter[=].resource = PrescriptionBinary
@@ -8,6 +9,7 @@ Usage: #example
 Instance: ExampleOperationActivateError
 InstanceOf: OperationOutcome
 Title: "Example Activate operation error response"
+Description: "Beispiel für eine Fehlerantwort der $activate-Operation bei unbekanntem Profil"
 Usage: #example
 * issue[+]
   * severity = #error

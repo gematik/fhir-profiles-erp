@@ -1,13 +1,25 @@
 // General rule for to handle versions for all structure definitions
+Alias: $version = 1.6.5
+
+RuleSet: MetaDate(element)
+* {element} = "2026-12-01"
+
+RuleSet: MetaVersion(element)
+* {element} = $version
+
 RuleSet: Versioning
 * ^status = #active
-* ^version = "1.6.4"
-* ^date = "2026-06-16"
+* insert MetaVersion(^version)
+* insert MetaDate(^date)
+// * ^version = $version
+// * ^date = "2026-12-01"
 
 RuleSet: OperationVersioning
 * status = #active
-* version = "1.6.4"
-* date = "2026-06-16"
+* insert MetaVersion(version)
+* insert MetaDate(date)
+// * version = $version
+// * date = "2026-12-01"
 
 // Dates for Examples (Date of actual release)
 RuleSet: Date(field)

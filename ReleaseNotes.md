@@ -2,6 +2,22 @@
  
 # Release Notes E-Rezept Workflow
 
+## Release 1.6.5 (2026-11-27)
+- `Dependencies`: Aktualisierung der Abhängigkeiten von ePA Medication zu TI-Common 1.4.1 um die Bugfixes für die strukturierte Dosierung zu beziehen (de.fhir.medication 1.0.8)
+- Entfernen von GEM_ERP_PR_AccessCode und GEM_ERP_PR_Secret, da TI-Common die Profile TIFlowAccessCode und TIFlowSecret mit gleicher SID bereitstellt
+- `Geändert:` In den Profilen und Extensions werden die Identifier-Profile aus de.basisprofil.r4 (`identifier-kvid-10`, `identifier-telematik-id`, `identifier-iknr`) sowie die Extension `normgroesse` auf Version `1.5.4` gepinnt, da über die Abhängigkeiten mehrere Versionen von de.basisprofil.r4 geladen werden. Die Strukturen der Profile ändern sich dadurch nicht.
+- `Geändert:` Im Logical Model `GEM_ERP_LOG_MedicationDispense` ist `angabeAbgebendeInstutition` jetzt vom Typ `Identifier`.
+
+### Beispiele
+- `Geändert:` Referenzen in den Beispielen wurden korrigiert
+- `Neu:` Beispiele für `GEM_ERP_PR_Communication_Representative` und die Ausgabeparameter der Operationen $create, $activate, $accept und $close
+
+## Release 1.6.4 (2026-06-16)
+- `Dependencies`: Aktualisierung der Abhängigkeiten auf die neueste Version von ePA Medication 1.3.4 mit Bugfix für strukturierte Dosierung (de.medication 1.0.7)
+
+## Release 1.6.3 (2026-06-15)
+- `Dependencies`: Aktualisierung der Abhängigkeiten auf die neueste Version von ePA Medication 1.3.3 mit Bugfix für strukturierte Dosierung (de.medication 1.0.5)
+
 ## Release 1.6.2 (2026-04-14)
 - `Dependencies`: Aktualisierung der Abhängigkeiten auf die neueste Version von ePA Medication 1.3.2 mit Bugfix für strukturierte Dosierung (de.medication 1.0.4)
 

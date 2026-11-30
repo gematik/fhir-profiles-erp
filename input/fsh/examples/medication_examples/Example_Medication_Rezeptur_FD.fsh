@@ -2,12 +2,13 @@
 Instance: Medication-Rezeptur-FD
 InstanceOf: GEM_ERP_PR_Medication
 Title: "Medication-Rezeptur-FD"
+Description: "Beispiel für eine Rezeptur (Hydrocortison-Dexpanthenol-Salbe) mit zwei Wirkstoffen als enthaltene Medications"
 Usage: #example
 * contained[+] = MedicationHydrocortison-FD
 * contained[+] = MedicationDexpanthenol-FD
 
 // Extensions
-* extension[drugCategory].valueCoding = EPADrugCategoryCS#00
+* extension[drugCategory].valueCoding = $ePADrugCategoryCS#00
 * extension[manufacturingInstructions].valueString = "Bitte kühl zubereiten und lagern."
 * extension[packaging].valueString = "Tube"
 * extension[isVaccine].valueBoolean = false
@@ -36,7 +37,7 @@ Usage: #example
 * ingredient[=].strength.denominator.unit = "g"
 
 Instance: MedicationHydrocortison-FD
-InstanceOf: EPAMedicationPZNIngredient
+InstanceOf: TIMedicationPZNIngredientDgMP
 Usage: #inline
 * extension[type].valueCoding = $sct#781405001 "Medicinal product package (product)"
 * code
@@ -46,7 +47,7 @@ Usage: #inline
   * text = "Hydrocortison 1% Creme"
 
 Instance: MedicationDexpanthenol-FD
-InstanceOf: EPAMedicationPZNIngredient
+InstanceOf: TIMedicationPZNIngredientDgMP
 Usage: #inline
 * extension[type].valueCoding = $sct#781405001 "Medicinal product package (product)"
 * code

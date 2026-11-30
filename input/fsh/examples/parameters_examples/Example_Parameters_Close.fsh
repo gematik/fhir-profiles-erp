@@ -52,6 +52,7 @@ Instance: ExampleCloseInputParametersRezeptur
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
 Title: "Example Close Parameters"
+Description: "Beispiel für Eingabeparameter der Close-Operation für eine Rezeptur"
 * parameter[rxDispensation]
   * name = "rxDispensation"
   * part[medicationDispense]
@@ -65,6 +66,7 @@ Instance: ExampleCloseInputParametersDiGA
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
 Title: "Example Close Parameters"
+Description: "Beispiel für Eingabeparameter der Close-Operation für eine DiGA"
 * parameter[rxDispensation]
   * name = "rxDispensation"
   * part[medicationDispense]

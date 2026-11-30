@@ -4,9 +4,10 @@ fsh-index.*
 .DS_Store
 Thumbs.db
 .simplifier/
-*.sh
 fsh-index.*
 input-cache/
 output/
 temp/
 template/
+fsh-generated/
+scripts/config.sh

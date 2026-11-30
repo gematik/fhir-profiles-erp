@@ -5,7 +5,7 @@ Title: "Beispiel-Medikament Sumatriptan"
 Description: "Beispiel für ein Sumatriptan-Medikament mit vollständigen Eigenschaften"
 Usage: #example
 // Arzneimittelkategorie
-* extension[drugCategory].valueCoding = EPADrugCategoryCS#00
+* extension[drugCategory].valueCoding = $ePADrugCategoryCS#00
 
 // Impfstoff
 * extension[isVaccine].valueBoolean = false
@@ -34,7 +34,7 @@ Description: "Beispiel für ein Sumatriptan-Medikament mit spezifischer ID für 
 Usage: #inline
 * id = "30e0e53f-275c-46f5-9e59-04d55735dabb"
 // Arzneimittelkategorie
-* extension[drugCategory].valueCoding = EPADrugCategoryCS#00
+* extension[drugCategory].valueCoding = $ePADrugCategoryCS#00
 
 // Impfstoff
 * extension[isVaccine].valueBoolean = false
@@ -76,7 +76,7 @@ Usage: #example
 * code.text = "Infusion bestehend aus 85mg Doxorubicin aufgeloest zur Verabreichung in 250ml 5-%iger (50 mg/ml) Glucose-Infusionsloesung"
 * form = http://standardterms.edqm.eu#11210000 "Solution for infusion"
 * ingredient[+]
-  * itemCodeableConcept = http://fhir.de/CodeSystem/bfarm/atc|2025#L01DB01 "Doxorubicin"
+  * itemCodeableConcept = http://fhir.de/CodeSystem/bfarm/atc|2026#L01DB01 "Doxorubicin"
   * isActive = true
   * strength.numerator.value = 85
   * strength.numerator.unit = "mg"
@@ -92,7 +92,7 @@ Usage: #example
 * code.text = "Infusion bestehend aus 85mg Doxorubicin aufgeloest zur Verabreichung in 250ml 5-%iger (50 mg/ml) Glucose-Infusionsloesung"
 * form = http://standardterms.edqm.eu#11210000 "Solution for infusion"
 * ingredient[+]
-  * itemCodeableConcept = http://fhir.de/CodeSystem/bfarm/atc|2025#L01DB01 "Doxorubicin"
+  * itemCodeableConcept = http://fhir.de/CodeSystem/bfarm/atc|2026#L01DB01 "Doxorubicin"
   * isActive = true
   * strength.numerator.value.extension.url = "http://hl7.org/fhir/StructureDefinition/data-absent-reason"
   * strength.numerator.value.extension.valueCode = #unknown

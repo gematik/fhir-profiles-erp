@@ -2,6 +2,7 @@ Profile: GEM_ERP_PR_AuditEvent
 Parent: AuditEvent
 Id: GEM-ERP-PR-AuditEvent
 Title: "AuditEvent für die Protokollierung des Zugriffs auf eRezepte"
+Description: "Protokolliert die Zugriffe auf E-Rezepte und die zugehörigen Daten im E-Rezept-Fachdienst, damit Versicherte diese einsehen können."
 * insert Profile(GEM_ERP_PR_AuditEvent)
 
 * type MS
@@ -18,6 +19,8 @@ Title: "AuditEvent für die Protokollierung des Zugriffs auf eRezepte"
   * type 1..1
   * who.identifier 1..1
   * who.identifier only IdentifierTelematikId or IdentifierKvid10
+  * who.identifier ^type[0].profile[0] = "http://fhir.de/StructureDefinition/identifier-telematik-id|1.5.4" //TODO: Remove with next minor version
+  * who.identifier ^type[0].profile[1] = "http://fhir.de/StructureDefinition/identifier-kvid-10|1.5.4" //TODO: Remove with next minor version
   * name 1..1
 
 * source MS

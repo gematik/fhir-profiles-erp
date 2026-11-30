@@ -1,9 +1,119 @@
 == Suppressed Messages ==
 
-# Ignore the URL Mismatch in resources
-%does not match the URL%
-%Resource id/url mismatch%
-%URL Mismatch%
+# Die beiden TI-Medication-Profile aus de.gematik.ti 1.4.1 können dieselbe Ressource abdecken.
+Es wurden mehrere passende Profile unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp
+%unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.4.1
 
-# Example Reference do not need to resolve
-%nicht auffindbar
+# Begleitender Hinweis zu den beiden überlappenden TI-Medication-Profilen.
+The contained resource matched more than one of the allowed profiles (https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp)
+# Die PZN-Zutaten werden zusätzlich gegen das alternative Product-Profil geprüft.
+Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1 überein. (validating against https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1 [TIMedicationPharmaceuticalProductDgMP])
+# Die EDQM-Darreichungsform in den beiden Beispielen nutzt das offene Slicing von Medication.form.coding.
+Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Medication|1.6.5 überein.
+
+# $create und $activate verwenden Parameters. Ihre Eingabeparameter stehen in der OperationDefinition.
+The 'in' profile does not have a parameter 'ePrescription' but it is in the parameters list in the operation definition
+The 'in' profile does not have a parameter 'workflowType' but it is in the parameters list in the operation definition
+
+# $close und $dispense übergeben secret in der URL. Das Eingabeprofil beschreibt den Body.
+The 'in' profile does not have a parameter 'secret' but it is in the parameters list in the operation definition
+
+# Logical Models: Elementpfade beginnen mit der Id (mit Bindestrichen), rein dokumentarisch
+%eld-20%
+
+# Identifier-Systeme und Beispiel-URLs sind nicht als auflösbare Ressourcen gedacht
+%'https://gematik.de/fhir/erp/NamingSystem/GEM_ERP_NS_PrescriptionId' löst nicht auf%
+%'https://gematik.de/fhir/erp/NamingSystem/GEM_ERP_NS_AccessCode' löst nicht auf%
+%'https://gematik.de/fhir/sid/telematik-id' löst nicht auf%
+%'https://gematik.de/fhir/epa-medication/sid/rx-originator-process-identifier' löst nicht auf%
+%'https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_BMP_DOSIEREINHEIT' löst nicht auf%
+%'http://bfarm.de/DimensionsloseEinheiten' löst nicht auf%
+%'https://erp-ref.zentral.erp.splitdns.ti-dienste.de/Task/160.000.033.491.280.78/$accept/' löst nicht auf%
+%'https://gematico.de?redeemCode=DE12345678901234' löst nicht auf%
+
+# Externe Terminologie (KBV, PZN, ASK) steht dem Validator nicht zur Verfügung
+ValueSet https://fhir.kbv.de/ValueSet/%
+Das CodeSystem https://fhir.kbv.de/CodeSystem/%
+Canonical URL 'https://fhir.kbv.de/ValueSet/%
+A definition for CodeSystem 'http://fhir.de/CodeSystem/ifa/pzn' could not be found%
+A definition for CodeSystem 'http://fhir.de/CodeSystem/ask' could not be found%
+
+# SNOMED CT: keine deutschen Displays auf dem Terminologieserver verfügbar
+There are no valid display names found for the code http://snomed.info/sct#%
+
+# Externe Einheiten im Beispiel (dimensionslose Einheiten des BfArM)
+Das CodeSystem http://bfarm.de/DimensionsloseEinheiten ist unbekannt
+
+# Skripte im Unterordner scripts/ werden für Build und Deployment benötigt
+%scripts or programs in sub-folders%
+
+# Eingebettete Ressourcen in Parameters-Beispielen erhalten keine Narrative
+%dom-6%
+
+# HL7-Core-Extension liegt in mehreren Paketen vor (Core und hl7.fhir.extensions.r5)
+There are multiple different potential matches for the url 'http://hl7.org/fhir/StructureDefinition/data-absent-reason'%
+
+# Für CodeSystems und Ressourcen sind keine OIDs vergeben
+%should have an OID assigned%
+%could usefully have an OID assigned%
+
+# Die IG-URL im Paket de.basisprofil.r4 ist nicht auflösbar
+%http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4%
+
+# TODO: Mit der nächsten Minor-Version Diskriminator-Typ pattern auf value umstellen und Eintrag entfernen
+The discriminator type 'pattern' is deprecated in R5+%
+
+# Eigene CodeSystems statt der HL7-Beispiel-ValueSets
+Keiner der angegebenen Codes ist im Valueset 'Procedure Performer Role Codes'%
+Keiner der angegebenen Codes ist im Valueset 'FHIR Document Type Codes'%
+
+# Pattern auf wiederholenden Elementen ist beabsichtigt
+Das sich wiederholende Element hat ein pattern%
+
+# Vom FHIR-Core geerbte Inhalte
+The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet%
+Der String-Wert enthält Text, der wie eingebettete HTML-Tags aussieht%
+
+# Bekannte Hinweise zu Beispielen und Template
+Reference to experimental CodeSystem http://terminology.hl7.org/CodeSystem/extra-security-role-type%
+The signature format 'application/pkcs7-mime' is not checked%
+Konnte nicht bestätigen, dass die angegebenen Codes im ValueSet 'UCUM Codes'%
+The slice definition for Signature.type has a maximum of 1%
+The Implementation Guide contains no explicitly linked examples for this profile
+The html source does not contain the publish box%
+%html source is not well formed: Found "</p>" expecting "</div>"%
+%html source is not well formed: Found "</div>" expecting "</h2>"%
+%html source is not well formed: Found "</div>" expecting "</body>"%
+%html source has duplicate element ids: root. An id must be unique in a page%
+%page has more than one top level heading: <h2> (no text) is at the same level as the first heading on the page%
+%html source has duplicate element ids: docref_v2-to-docref_v1,entity_docref_v1,entity_docref_v2,link_docref_v2_docref_v1%
+%html source is not well formed: Found "</a>" expecting "</img>"%
+%http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.0 is deprecated%
+
+# Übernommen aus TI-Common: Standard-Fragmente des Publishers werden im eigenen Template nicht eingebunden
+The HTML fragment 'ip-statements.xhtml' is not included anywhere in the produced implementation guide
+An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
+The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide
+
+# Übernommen aus TI-Common: Eigenes Template
+%ig-0%
+
+# Übernommen aus TI-Common: TI-Terminologie (de.gematik.terminology) ist bewusst keine Dependency und daher nicht auflösbar
+%https://gematik.de/fhir/terminology/ValueSet/ti-drug-category-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-type-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-type-pharmaceutical-product-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-type-product-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-dispense-category-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-dispense-status-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-request-status-vs%
+
+# Die Beispiele verwenden das ePA-CodeSystem, dessen Paket bewusst keine Dependency ist.
+Das CodeSystem https://gematik.de/fhir/epa-medication/CodeSystem/epa-drug-category-cs ist unbekannt
+
+# Beispiel MedicationDispense: Medication Dispense DiGA without a redeem code
+Eine Referenz ohne eine tatsächliche Referenz oder einen Identifikator sollte eine Displaywert haben
+
+# TODO: Sobald die Invarianten geändert werden können, die where()-Ergebnisse vor dem Vergleich mit single() auf höchstens ein Element begrenzen. In workflow-communication-payload-1 betrifft das die PrescriptionType-Extension in beiden Vergleichen. In workflow-parameters-close-dispense-medication-references betrifft es den medication-Teil auf der rechten Seite. Bis dahin diese drei Warnmeldungen unterdrücken. Nach der Änderung den IG Publisher erneut ausführen und die Ignore-Einträge entfernen.
+workflow-communication-payload-1: The left side is inherently a collection, and so the expression 'extension.where(url = 'https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_EX_PrescriptionType').value.code = '162'' may fail or return false if there is more than one item in the content being evaluated
+workflow-communication-payload-1: The left side is inherently a collection, and so the expression 'extension.where(url = 'https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_EX_PrescriptionType').value.code != '162'' may fail or return false if there is more than one item in the content being evaluated
+workflow-parameters-close-dispense-medication-references: The right side is inherently a collection, and so this expression '(part.where(name = 'medicationDispense').resource.medication.reference.split('/').last().split(':').last()) = (part.where(name = 'medication').resource.id)' may fail or return false if there is more than one item in the content being evaluated
