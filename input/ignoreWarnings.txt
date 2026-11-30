@@ -74,3 +74,20 @@ The html source does not contain the publish box%
 %html source has duplicate element ids: docref_v2-to-docref_v1,entity_docref_v1,entity_docref_v2,link_docref_v2_docref_v1%
 %html source is not well formed: Found "</a>" expecting "</img>"%
 %http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.0 is deprecated%
+
+# Übernommen aus TI-Common: Standard-Fragmente des Publishers werden im eigenen Template nicht eingebunden
+The HTML fragment 'ip-statements.xhtml' is not included anywhere in the produced implementation guide
+An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
+The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide
+
+# Übernommen aus TI-Common: Eigenes Template
+%ig-0%
+
+# Übernommen aus TI-Common: TI-Terminologie (de.gematik.terminology) ist bewusst keine Dependency und daher nicht auflösbar
+%https://gematik.de/fhir/terminology/ValueSet/ti-drug-category-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-type-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-type-pharmaceutical-product-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-type-product-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-dispense-category-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-dispense-status-vs%
+%https://gematik.de/fhir/terminology/ValueSet/ti-medication-request-status-vs%
