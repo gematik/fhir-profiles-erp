@@ -11,3 +11,4 @@ temp/
 template/
 fsh-generated/
 scripts/config.sh
+build-record.yaml
