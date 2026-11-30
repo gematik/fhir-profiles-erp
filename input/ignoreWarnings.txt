@@ -1,7 +1,22 @@
 == Suppressed Messages ==
 
-# Example Reference do not need to resolve
-%nicht auffindbar
+# Die beiden TI-Medication-Profile aus de.gematik.ti 1.4.1 können dieselbe Ressource abdecken.
+Es wurden mehrere passende Profile unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp
+%unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.4.1
+
+# Begleitender Hinweis zu den beiden überlappenden TI-Medication-Profilen.
+The contained resource matched more than one of the allowed profiles (https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp)
+# Die PZN-Zutaten werden zusätzlich gegen das alternative Product-Profil geprüft.
+Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1 überein. (validating against https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1 [TIMedicationPharmaceuticalProductDgMP])
+# Die EDQM-Darreichungsform in den beiden Beispielen nutzt das offene Slicing von Medication.form.coding.
+Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Medication|1.6.5 überein.
+
+# $create und $activate verwenden Parameters. Ihre Eingabeparameter stehen in der OperationDefinition.
+The 'in' profile does not have a parameter 'ePrescription' but it is in the parameters list in the operation definition
+The 'in' profile does not have a parameter 'workflowType' but it is in the parameters list in the operation definition
+
+# $close und $dispense übergeben secret in der URL. Das Eingabeprofil beschreibt den Body.
+The 'in' profile does not have a parameter 'secret' but it is in the parameters list in the operation definition
 
 # Logical Models: Elementpfade beginnen mit der Id (mit Bindestrichen), rein dokumentarisch
 %eld-20%
@@ -91,3 +106,14 @@ The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced
 %https://gematik.de/fhir/terminology/ValueSet/ti-medication-dispense-category-vs%
 %https://gematik.de/fhir/terminology/ValueSet/ti-medication-dispense-status-vs%
 %https://gematik.de/fhir/terminology/ValueSet/ti-medication-request-status-vs%
+
+# Die Beispiele verwenden das ePA-CodeSystem, dessen Paket bewusst keine Dependency ist.
+Das CodeSystem https://gematik.de/fhir/epa-medication/CodeSystem/epa-drug-category-cs ist unbekannt
+
+# Beispiel MedicationDispense: Medication Dispense DiGA without a redeem code
+Eine Referenz ohne eine tatsächliche Referenz oder einen Identifikator sollte eine Displaywert haben
+
+# TODO: Sobald die Invarianten geändert werden können, die where()-Ergebnisse vor dem Vergleich mit single() auf höchstens ein Element begrenzen. In workflow-communication-payload-1 betrifft das die PrescriptionType-Extension in beiden Vergleichen. In workflow-parameters-close-dispense-medication-references betrifft es den medication-Teil auf der rechten Seite. Bis dahin diese drei Warnmeldungen unterdrücken. Nach der Änderung den IG Publisher erneut ausführen und die Ignore-Einträge entfernen.
+workflow-communication-payload-1: The left side is inherently a collection, and so the expression 'extension.where(url = 'https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_EX_PrescriptionType').value.code = '162'' may fail or return false if there is more than one item in the content being evaluated
+workflow-communication-payload-1: The left side is inherently a collection, and so the expression 'extension.where(url = 'https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_EX_PrescriptionType').value.code != '162'' may fail or return false if there is more than one item in the content being evaluated
+workflow-parameters-close-dispense-medication-references: The right side is inherently a collection, and so this expression '(part.where(name = 'medicationDispense').resource.medication.reference.split('/').last().split(':').last()) = (part.where(name = 'medication').resource.id)' may fail or return false if there is more than one item in the content being evaluated

@@ -1,0 +1,7 @@
+Multiple profiles present on element AuditEvent.agent.who.identifier. Base element type will be used instead of any profiles.
+Multiple profiles present on element Communication.sender.identifier. Base element type will be used instead of any profiles.
+SUSHI tried to find profile http://ig.fhir.de/igs/medication/StructureDefinition/GeneratedDosageInstructionsMeta but could not find it and instead will try to use Extension
+SUSHI tried to find profile http://ig.fhir.de/igs/medication/StructureDefinition/DosageDgMP but could not find it and instead will try to use Dosage
+
+# SUSHI ersetzt das alte Paket beim Build automatisch durch hl7.fhir.uv.xver-r5.r4.
+/^Found old-style cross-version extensions package in dependencies: hl7\.fhir\.extensions\.r5\./

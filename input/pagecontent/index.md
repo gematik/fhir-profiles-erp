@@ -19,8 +19,4 @@ Für Fragen und Feedback wenden Sie sich bitte an [erp-umsetzung@gematik.de](mai
 
 ### Rechtliche Hinweise
 
-Dieser IG wird von der [gematik GmbH](https://www.gematik.de/) erstellt und verwaltet.
-
-Copyright ©2025+ gematik GmbH
-
 HL7®, HEALTH LEVEL SEVEN®, FHIR® und das FHIR®-Logo sind Marken von Health Level Seven International, eingetragen beim United States Patent and Trademark Office.

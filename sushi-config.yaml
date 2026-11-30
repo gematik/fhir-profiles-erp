@@ -1,17 +1,24 @@
-canonical: https://gematik.de/fhir/erp
-fhirVersion: 4.0.1
 id: de.gematik.erezept-workflow.r4
-name: E-Rezept Workflow
+canonical: https://gematik.de/fhir/erp
+
+fhirVersion: 4.0.1
+
+name: ERezeptWorkflow
 title: "E-Rezept Workflow"
 description: Dieser IG Beschreibt Datenmodelle für den E-Rezept-Fachdienst
+jurisdiction: urn:iso:std:iso:3166#DE # https://www.hl7.org/fhir/valueset-jurisdiction.html
+license: Apache-2.0
+language: de
+
+experimental: false
 status: active # draft | active | retired | unknown
 version: 1.6.5
 date: 2026-12-01
+
 copyrightYear: 2026+
 copyright: gematik GmbH / Dieser Implementation Guide ist lizenziert unter [Apache License](./license.html), Version 2.0.
 releaseLabel: release # ci-build, ballot, release
-jurisdiction: urn:iso:std:iso:3166#DE # https://www.hl7.org/fhir/valueset-jurisdiction.html
-license: Apache-2.0
+
 publisher:
   name: gematik GmbH
   url: https://gematik.de
@@ -60,6 +67,13 @@ parameters:
   excludettl: true
   i18n-default-lang: de
   bundle-references-resolve: false
+
+  # Diese Beispiele verweisen auf Laufzeit-URLs des Fachdienstes (u. a. $accept).
+  # Der Publisher überspringt die Instanzvalidierung für diese drei Ressourcen.
+  no-validate:
+    - AuditEvent/9361863d-fec0-4ba9-8776-7905cf1b0cfa
+    - Communication/2be1c6ac-5d10-47f6-84ee-8318b2c22c76
+    - Communication/a218a36e-f2fd-4603-ba67-c827acfef01b
 
   # Canonical URLs (mit Unterstrich) weichen bewusst von den Resource-IDs (mit Bindestrich) ab
   special-url:
