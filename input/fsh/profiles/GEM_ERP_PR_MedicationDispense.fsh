@@ -26,6 +26,7 @@ Description: "Verarbeitet Informationen über die Dispensierung eines E-Rezepts 
 * whenPrepared obeys workflow-abgabeDatumsFormat
 * whenHandedOver 1..
 * whenHandedOver obeys workflow-abgabeDatumsFormat
+* subject.identifier ^type[0].profile[0] = "http://fhir.de/StructureDefinition/identifier-kvid-10|1.5.4" //TODO: Remove with next minor version
 
 Invariant: workflow-abgabeDatumsFormat
 Description: "Wert muss ein Datum in der Form: YYYY-MM-DD sein."

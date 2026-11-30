@@ -2,6 +2,7 @@
 Instance: Medication-Rezeptur-FD
 InstanceOf: GEM_ERP_PR_Medication
 Title: "Medication-Rezeptur-FD"
+Description: "Beispiel für eine Rezeptur (Hydrocortison-Dexpanthenol-Salbe) mit zwei Wirkstoffen als enthaltene Medications"
 Usage: #example
 * contained[+] = MedicationHydrocortison-FD
 * contained[+] = MedicationDexpanthenol-FD

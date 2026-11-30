@@ -7,6 +7,7 @@
   "title": "AuditEvent für die Protokollierung des Zugriffs auf eRezepte",
   "status": "active",
   "date": "2026-12-01",
+  "description": "Protokolliert die Zugriffe auf E-Rezepte und die zugehörigen Daten im E-Rezept-Fachdienst, damit Versicherte diese einsehen können.",
   "fhirVersion": "4.0.1",
   "kind": "resource",
   "abstract": false,

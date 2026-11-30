@@ -1,5 +1,6 @@
 Extension: GEM_ERP_EX_SupplyOptionsType
 Id: GEM-ERP-EX-SupplyOptionsType
+Description: "Diese Extension wird in der Communication-Ressource verwendet. Sie gibt die bevorzugten oder angebotenen Versorgungskanäle an (vor Ort, Bote, Versand)."
 * insert StructureDefinition(GEM_ERP_EX_SupplyOptionsType)
 * ^context.type = #element
 * ^context.expression = "Communication.payload"

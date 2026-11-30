@@ -6,6 +6,7 @@
   "name": "GEM_ERP_PR_Bundle_OP_Accept",
   "status": "active",
   "date": "2026-12-01",
+  "description": "Antwort der $accept-Operation: Bundle mit dem Task und dem qualifiziert signierten E-Rezept.",
   "fhirVersion": "4.0.1",
   "kind": "resource",
   "abstract": false,

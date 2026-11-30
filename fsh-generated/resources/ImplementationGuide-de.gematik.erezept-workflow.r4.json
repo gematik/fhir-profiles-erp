@@ -29,8 +29,7 @@
       "coding": [
         {
           "code": "DE",
-          "system": "urn:iso:std:iso:3166",
-          "display": "Germany"
+          "system": "urn:iso:std:iso:3166"
         }
       ]
     }
@@ -130,6 +129,7 @@
           "reference": "StructureDefinition/GEM-ERP-PR-AuditEvent"
         },
         "name": "AuditEvent für die Protokollierung des Zugriffs auf eRezepte",
+        "description": "Protokolliert die Zugriffe auf E-Rezepte und die zugehörigen Daten im E-Rezept-Fachdienst, damit Versicherte diese einsehen können.",
         "exampleBoolean": false
       },
       {
@@ -150,11 +150,35 @@
       },
       {
         "reference": {
+          "reference": "Parameters/ExampleAcceptOutputParameters"
+        },
+        "name": "Beispiel Accept-Ausgabeparameter",
+        "description": "Beispiel für die Ausgabeparameter der Accept-Operation mit dem Bundle aus Task und QES-signiertem E-Rezept",
+        "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_AcceptOperation_Output"
+      },
+      {
+        "reference": {
           "reference": "Bundle/Bundle-AcceptOperation"
         },
         "name": "Beispiel Accept-Bundle",
         "description": "Dieses Bundle enthält den Task und das qualifiziert signierte E-Rezept für die Accept-Operation",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Bundle_OP_Accept"
+      },
+      {
+        "reference": {
+          "reference": "Parameters/ExampleActivateOutputParameters"
+        },
+        "name": "Beispiel Activate-Ausgabeparameter",
+        "description": "Beispiel für die Ausgabeparameter der Activate-Operation mit dem aktivierten Task",
+        "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_ActivateOperation_Output"
+      },
+      {
+        "reference": {
+          "reference": "Parameters/ExampleCloseOutputParameters"
+        },
+        "name": "Beispiel Close-Ausgabeparameter",
+        "description": "Beispiel für die Ausgabeparameter der Close-Operation mit der Quittung",
+        "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_CloseOperation_Output"
       },
       {
         "reference": {
@@ -179,6 +203,14 @@
         "name": "Beispiel Close-Parameter mit mehreren MedicationDispenses",
         "description": "Beispiel für Eingabeparameter der Close-Operation mit mehreren Medikamentenabgaben",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_CloseOperation_Input"
+      },
+      {
+        "reference": {
+          "reference": "Parameters/ExampleCreateOutputParameters"
+        },
+        "name": "Beispiel Create-Ausgabeparameter",
+        "description": "Beispiel für die Ausgabeparameter der Create-Operation mit dem neu erstellten Task",
+        "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_CreateOperation_Output"
       },
       {
         "reference": {
@@ -489,6 +521,7 @@
           "reference": "OperationOutcome/ExampleOperationActivateError"
         },
         "name": "Example Activate operation error response",
+        "description": "Beispiel für eine Fehlerantwort der $activate-Operation bei unbekanntem Profil",
         "exampleBoolean": true
       },
       {
@@ -496,6 +529,7 @@
           "reference": "Parameters/ExampleOperationActivateParametersInput"
         },
         "name": "Example Activate operation input parameters",
+        "description": "Beispiel für die Eingabeparameter der $activate-Operation mit dem QES-signierten E-Rezept",
         "exampleBoolean": true
       },
       {
@@ -503,6 +537,7 @@
           "reference": "Parameters/ExampleCloseInputParametersRezeptur"
         },
         "name": "Example Close Parameters",
+        "description": "Beispiel für Eingabeparameter der Close-Operation für eine Rezeptur",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_CloseOperation_Input"
       },
       {
@@ -510,6 +545,7 @@
           "reference": "Parameters/ExampleCloseInputParametersDiGA"
         },
         "name": "Example Close Parameters",
+        "description": "Beispiel für Eingabeparameter der Close-Operation für eine DiGA",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_CloseOperation_Input"
       },
       {
@@ -517,6 +553,7 @@
           "reference": "Parameters/ExampleDispenseInputParameters"
         },
         "name": "Example Dispense Parameters",
+        "description": "Beispiel für Eingabeparameter der Dispense-Operation mit einfacher Medikamentenabgabe",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_DispenseOperation_Input"
       },
       {
@@ -524,6 +561,7 @@
           "reference": "Parameters/ExampleDispenseInputParametersMultipleMedicationDispenses"
         },
         "name": "Example Dispense Parameters",
+        "description": "Beispiel für Eingabeparameter der Dispense-Operation mit mehreren Medikamentenabgaben",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_DispenseOperation_Input"
       },
       {
@@ -531,6 +569,7 @@
           "reference": "Parameters/ExampleDispenseInputParametersKombipackung"
         },
         "name": "Example Dispense Parameters",
+        "description": "Beispiel für Eingabeparameter der Dispense-Operation für eine Kombipackung",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_DispenseOperation_Input"
       },
       {
@@ -594,6 +633,7 @@
           "reference": "StructureDefinition/GEM-ERP-EX-AvailabilityState"
         },
         "name": "GEM_ERP_EX_AvailabilityState",
+        "description": "Diese Extension wird in der Communication-Ressource verwendet. Sie gibt an, ob und wann das angefragte Arzneimittel in der Apotheke verfügbar ist.",
         "exampleBoolean": false
       },
       {
@@ -601,6 +641,7 @@
           "reference": "StructureDefinition/GEM-ERP-EX-EU-IS-REDEEMABLE-BY-PATIENT-AUTHORIZATION"
         },
         "name": "GEM_ERP_EX_EU_IS_REDEEMABLE_BY_PATIENT_AUTHORIZATION",
+        "description": "Diese Extension wird in der Task-Ressource verwendet. Der Versicherte gibt damit an, ob das E-Rezept in der EU eingelöst werden darf.",
         "exampleBoolean": false
       },
       {
@@ -608,6 +649,7 @@
           "reference": "StructureDefinition/GEM-ERP-EX-EU-IS-REDEEMABLE-BY-PROPERTIES"
         },
         "name": "GEM_ERP_EX_EU_IS_REDEEMABLE_BY_PROPERTIES",
+        "description": "Diese Extension wird in der Task-Ressource verwendet. Der E-Rezept-Fachdienst gibt damit an, ob das E-Rezept aufgrund seiner Eigenschaften in der EU einlösbar ist.",
         "exampleBoolean": false
       },
       {
@@ -623,6 +665,7 @@
           "reference": "StructureDefinition/GEM-ERP-EX-PackageQuantity"
         },
         "name": "GEM_ERP_EX_PackageQuantity",
+        "description": "Diese Extension wird in der Communication-Ressource verwendet. Sie gibt die Anzahl der Packungen an.",
         "exampleBoolean": false
       },
       {
@@ -638,6 +681,7 @@
           "reference": "StructureDefinition/GEM-ERP-EX-SupplyOptionsType"
         },
         "name": "GEM_ERP_EX_SupplyOptionsType",
+        "description": "Diese Extension wird in der Communication-Ressource verwendet. Sie gibt die bevorzugten oder angebotenen Versorgungskanäle an (vor Ort, Bote, Versand).",
         "exampleBoolean": false
       },
       {
@@ -645,6 +689,7 @@
           "reference": "StructureDefinition/GEM-ERP-PR-Bundle-OP-Accept"
         },
         "name": "GEM_ERP_PR_Bundle_OP_Accept",
+        "description": "Antwort der $accept-Operation: Bundle mit dem Task und dem qualifiziert signierten E-Rezept.",
         "exampleBoolean": false
       },
       {
@@ -732,6 +777,7 @@
           "reference": "Medication/Medication-Rezeptur-FD"
         },
         "name": "Medication-Rezeptur-FD",
+        "description": "Beispiel für eine Rezeptur (Hydrocortison-Dexpanthenol-Salbe) mit zwei Wirkstoffen als enthaltene Medications",
         "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Medication"
       },
       {
@@ -776,6 +822,14 @@
       },
       {
         "reference": {
+          "reference": "Communication/1f3a8c2e-6b4d-4e9a-b7c5-0d2e3f4a5b6c"
+        },
+        "name": "Nachricht eines Versicherten an seinen Vertreter",
+        "description": "Beispiel für eine Nachricht, die ein Versicherter im Zusammenhang mit einem E-Rezept an seinen Vertreter sendet",
+        "exampleCanonical": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Communication_Representative"
+      },
+      {
+        "reference": {
           "reference": "StructureDefinition/GEM-ERP-PR-Binary"
         },
         "name": "PKCS7 signiertes Bundle im enveloping style",
@@ -803,6 +857,7 @@
           "reference": "StructureDefinition/GEM-ERP-PR-Signature"
         },
         "name": "Profil für die Signatur von Bundles im E-Rezept-Kontext",
+        "description": "Signatur, mit der der E-Rezept-Fachdienst Bundles wie die Quittung signiert.",
         "exampleBoolean": false
       },
       {

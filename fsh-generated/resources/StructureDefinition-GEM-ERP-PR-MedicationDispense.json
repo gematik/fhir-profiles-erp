@@ -105,6 +105,28 @@
         ]
       },
       {
+        "id": "MedicationDispense.subject.identifier",
+        "path": "MedicationDispense.subject.identifier",
+        "type": [
+          {
+            "code": "Identifier",
+            "profile": [
+              "http://fhir.de/StructureDefinition/identifier-kvid-10|1.5.4"
+            ],
+            "_profile": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/tools/StructureDefinition/type-profile-constraints",
+                    "valueCode": "full"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "MedicationDispense.performer.actor.identifier",
         "path": "MedicationDispense.performer.actor.identifier",
         "min": 1,

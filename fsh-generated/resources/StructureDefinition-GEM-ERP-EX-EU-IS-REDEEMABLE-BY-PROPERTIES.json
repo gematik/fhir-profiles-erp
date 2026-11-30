@@ -6,6 +6,7 @@
   "name": "GEM_ERP_EX_EU_IS_REDEEMABLE_BY_PROPERTIES",
   "status": "active",
   "date": "2026-12-01",
+  "description": "Diese Extension wird in der Task-Ressource verwendet. Der E-Rezept-Fachdienst gibt damit an, ob das E-Rezept aufgrund seiner Eigenschaften in der EU einlösbar ist.",
   "fhirVersion": "4.0.1",
   "kind": "complex-type",
   "abstract": false,

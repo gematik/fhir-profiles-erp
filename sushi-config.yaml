@@ -10,7 +10,7 @@ date: 2026-12-01
 copyrightYear: 2026+
 copyright: gematik GmbH / Dieser Implementation Guide ist lizenziert unter [Apache License](./license.html), Version 2.0.
 releaseLabel: release # ci-build, ballot, release
-jurisdiction: urn:iso:std:iso:3166#DE "Germany" # https://www.hl7.org/fhir/valueset-jurisdiction.html
+jurisdiction: urn:iso:std:iso:3166#DE # https://www.hl7.org/fhir/valueset-jurisdiction.html
 license: Apache-2.0
 publisher:
   name: gematik GmbH

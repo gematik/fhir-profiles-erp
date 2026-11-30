@@ -25,3 +25,44 @@ A definition for CodeSystem 'http://fhir.de/CodeSystem/ask' could not be found%
 
 # SNOMED CT: keine deutschen Displays auf dem Terminologieserver verfügbar
 There are no valid display names found for the code http://snomed.info/sct#%
+
+# Externe Einheiten im Beispiel (dimensionslose Einheiten des BfArM)
+Das CodeSystem http://bfarm.de/DimensionsloseEinheiten ist unbekannt
+
+# Skripte im Unterordner scripts/ werden für Build und Deployment benötigt
+%scripts or programs in sub-folders%
+
+# Eingebettete Ressourcen in Parameters-Beispielen erhalten keine Narrative
+%dom-6%
+
+# HL7-Core-Extension liegt in mehreren Paketen vor (Core und hl7.fhir.extensions.r5)
+There are multiple different potential matches for the url 'http://hl7.org/fhir/StructureDefinition/data-absent-reason'%
+
+# Für CodeSystems und Ressourcen sind keine OIDs vergeben
+%should have an OID assigned%
+%could usefully have an OID assigned%
+
+# Die IG-URL im Paket de.basisprofil.r4 ist nicht auflösbar
+%http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4%
+
+# TODO: Mit der nächsten Minor-Version Diskriminator-Typ pattern auf value umstellen und Eintrag entfernen
+The discriminator type 'pattern' is deprecated in R5+%
+
+# Eigene CodeSystems statt der HL7-Beispiel-ValueSets
+Keiner der angegebenen Codes ist im Valueset 'Procedure Performer Role Codes'%
+Keiner der angegebenen Codes ist im Valueset 'FHIR Document Type Codes'%
+
+# Pattern auf wiederholenden Elementen ist beabsichtigt
+Das sich wiederholende Element hat ein pattern%
+
+# Vom FHIR-Core geerbte Inhalte
+The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet%
+Der String-Wert enthält Text, der wie eingebettete HTML-Tags aussieht%
+
+# Bekannte Hinweise zu Beispielen und Template
+Reference to experimental CodeSystem http://terminology.hl7.org/CodeSystem/extra-security-role-type%
+The signature format 'application/pkcs7-mime' is not checked%
+Konnte nicht bestätigen, dass die angegebenen Codes im ValueSet 'UCUM Codes'%
+The slice definition for Signature.type has a maximum of 1%
+The Implementation Guide contains no explicitly linked examples for this profile
+The html source does not contain the publish box%

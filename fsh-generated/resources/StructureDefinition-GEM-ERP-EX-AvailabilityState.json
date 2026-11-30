@@ -6,6 +6,7 @@
   "name": "GEM_ERP_EX_AvailabilityState",
   "status": "active",
   "date": "2026-12-01",
+  "description": "Diese Extension wird in der Communication-Ressource verwendet. Sie gibt an, ob und wann das angefragte Arzneimittel in der Apotheke verfügbar ist.",
   "fhirVersion": "4.0.1",
   "kind": "complex-type",
   "abstract": false,

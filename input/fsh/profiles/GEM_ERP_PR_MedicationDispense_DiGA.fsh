@@ -50,6 +50,7 @@ Description: "Verarbeitet Informationen über die ausgegebene DiGA"
 
 * substitution 0..0
   * ^comment = "Laut Bundesamt für Soziale Sicherung ist der Ersatz für DiGAs nicht erlaubt."
+* subject.identifier ^type[0].profile[0] = "http://fhir.de/StructureDefinition/identifier-kvid-10|1.5.4" //TODO: Remove with next minor version
 
 Invariant: workflow-medicationdispense-redeemcode-1
 Description: "Eine Notiz wurde nicht gefunden, ist jedoch obligatorisch, wenn kein Einlösecode angegeben wird."

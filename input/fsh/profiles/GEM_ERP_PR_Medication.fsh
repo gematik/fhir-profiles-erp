@@ -11,6 +11,7 @@ Description: "Verarbeitet medizinische Informationen über das eingelöste Rezep
 * extension[drugCategory] MS
 
 * extension[normSizeCode] MS
+* extension[normSizeCode] ^type[0].profile[0] = "http://fhir.de/StructureDefinition/normgroesse|1.5.4" //TODO: Remove with next minor version
 * extension[packaging] MS
 * extension[manufacturingInstructions] MS
 * extension[type] MS

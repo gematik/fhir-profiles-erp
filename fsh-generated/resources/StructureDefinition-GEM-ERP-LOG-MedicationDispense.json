@@ -973,10 +973,7 @@
         "max": "1",
         "type": [
           {
-            "code": "Extension",
-            "profile": [
-              "http://hl7.org/fhir/StructureDefinition/elementdefinition-identifier"
-            ]
+            "code": "Identifier"
           }
         ]
       },

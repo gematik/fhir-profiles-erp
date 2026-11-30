@@ -2,6 +2,7 @@ Profile: GEM_ERP_PR_AuditEvent
 Parent: AuditEvent
 Id: GEM-ERP-PR-AuditEvent
 Title: "AuditEvent für die Protokollierung des Zugriffs auf eRezepte"
+Description: "Protokolliert die Zugriffe auf E-Rezepte und die zugehörigen Daten im E-Rezept-Fachdienst, damit Versicherte diese einsehen können."
 * insert Profile(GEM_ERP_PR_AuditEvent)
 
 * type MS

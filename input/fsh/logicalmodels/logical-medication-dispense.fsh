@@ -101,7 +101,7 @@ Description: "Fachliches Modell zur Beschreibung der Informationen, die bei $clo
     * display 1..1 string "Name der verordneten DiGA"
 
 * patientKVNR 1..1 string "KVNR des Patienten"
-* angabeAbgebendeInstutition 1..1 identifier "Telematik-ID der abgebenden Institution"
+* angabeAbgebendeInstutition 1..1 Identifier "Telematik-ID der abgebenden Institution"
 * menge 0..1 Quantity "Abgegebene Menge des Arzneimittels."
   * ^comment = "Muss angegeben werden, wenn vorhanden"
 * abgabeDatum 1..1 dateTime "Abgabedatum im Format YYYY-MM-DD"

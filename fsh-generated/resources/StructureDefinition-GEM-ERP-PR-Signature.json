@@ -7,6 +7,7 @@
   "title": "Profil für die Signatur von Bundles im E-Rezept-Kontext",
   "status": "active",
   "date": "2026-12-01",
+  "description": "Signatur, mit der der E-Rezept-Fachdienst Bundles wie die Quittung signiert.",
   "fhirVersion": "4.0.1",
   "kind": "complex-type",
   "abstract": false,

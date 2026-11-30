@@ -55,6 +55,19 @@
         "definition": "Dieses Feld kann weitere Medication Ressourcen enthalten, die hier gelistet werden. Dies tritt z.B. bei Rezepturen auf."
       },
       {
+        "id": "Medication.extension:normSizeCode",
+        "path": "Medication.extension",
+        "sliceName": "normSizeCode",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://fhir.de/StructureDefinition/normgroesse|1.5.4"
+            ]
+          }
+        ]
+      },
+      {
         "id": "Medication.identifier",
         "path": "Medication.identifier",
         "short": "Business-Identifier der Medication",

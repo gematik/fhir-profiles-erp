@@ -8,10 +8,14 @@
 [GEM_ERP_PR_AuditEvent]: StructureDefinition-GEM-ERP-PR-AuditEvent.html
 [9361863d-fec0-4ba9-8776-7905cf1b0cfa]: AuditEvent-9361863d-fec0-4ba9-8776-7905cf1b0cfa.html
 [GEM_ERP_EX_Beneficiary]: StructureDefinition-GEM-ERP-EX-Beneficiary.html
+[ExampleAcceptOutputParameters]: Parameters-ExampleAcceptOutputParameters.html
 [Bundle-AcceptOperation]: Bundle-Bundle-AcceptOperation.html
+[ExampleActivateOutputParameters]: Parameters-ExampleActivateOutputParameters.html
+[ExampleCloseOutputParameters]: Parameters-ExampleCloseOutputParameters.html
 [ExampleCloseInputParameters]: Parameters-ExampleCloseInputParameters.html
 [ExampleCloseInputParametersKombipackung]: Parameters-ExampleCloseInputParametersKombipackung.html
 [ExampleCloseInputParametersMultipleMedicationDispenses]: Parameters-ExampleCloseInputParametersMultipleMedicationDispenses.html
+[ExampleCreateOutputParameters]: Parameters-ExampleCreateOutputParameters.html
 [OperationCreateParametersInputExample]: Parameters-OperationCreateParametersInputExample.html
 [ExampleOperationAbortErrorAVS]: OperationOutcome-ExampleOperationAbortErrorAVS.html
 [ExampleOperationAbortErrorPVS]: OperationOutcome-ExampleOperationAbortErrorPVS.html
@@ -88,6 +92,7 @@
 [GEM_ERP_PR_Medication]: StructureDefinition-GEM-ERP-PR-Medication.html
 [Medication-Kombipackung]: Medication-Medication-Kombipackung.html
 [Medication-Rezeptur]: Medication-Medication-Rezeptur.html
+[1f3a8c2e-6b4d-4e9a-b7c5-0d2e3f4a5b6c]: Communication-1f3a8c2e-6b4d-4e9a-b7c5-0d2e3f4a5b6c.html
 [GEM_ERP_PR_Binary]: StructureDefinition-GEM-ERP-PR-Binary.html
 [3e7f9a1c-5b2d-4c8e-a6f0-1d2b3c4e5f60]: Bundle-3e7f9a1c-5b2d-4c8e-a6f0-1d2b3c4e5f60.html
 [f8c2298f-7c00-4a68-af29-8a2862d55d43]: Bundle-f8c2298f-7c00-4a68-af29-8a2862d55d43.html

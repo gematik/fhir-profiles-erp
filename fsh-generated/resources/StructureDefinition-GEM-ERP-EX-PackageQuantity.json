@@ -6,6 +6,7 @@
   "name": "GEM_ERP_EX_PackageQuantity",
   "status": "active",
   "date": "2026-12-01",
+  "description": "Diese Extension wird in der Communication-Ressource verwendet. Sie gibt die Anzahl der Packungen an.",
   "fhirVersion": "4.0.1",
   "kind": "complex-type",
   "abstract": false,
