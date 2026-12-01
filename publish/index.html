@@ -1,0 +1,95 @@
+<html>
+
+<head>
+    <title>E-Rezept Workflow History</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style>
+    body {
+        font-family: verdana;
+        font-size: 12px;
+        width: 100%;
+        word-wrap: break-word;
+    }
+
+    table {
+        width: 100%;
+        background-color: transparent;
+        border-spacing: 0;
+    }
+
+    tr {
+        text-align: left;
+    }
+
+    table.history-grid {
+        font-size: 12px;
+        margin-bottom: 10px;
+        border: 1px solid silver;
+    }
+
+    table.history-grid th {
+        border: 1px solid silver;
+        padding: 3px;
+    }
+
+    table.history-grid td {
+        border: 1px solid silver;
+        padding: 3px;
+    }
+
+    table.history-grid tr.sequence {
+        background-color: #f9f9f9;
+        font-weight: bold;
+    }
+
+    thead {
+        background-color: #efefef;
+    }
+
+    .container {
+        padding-left: 20%;
+        padding-right: 20%;
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>E-Rezept Workflow History</h1>
+        <p>Dieser IG Beschreibt Datenmodelle f&uuml;r den E-Rezept-Fachdienst</p>
+
+        <table class="history-grid">
+            <thead>
+                <tr>
+                    <th width="100px">Version</th>
+                    <th>Beschreibung</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr class="sequence">
+                    <td colspan="3">E-Rezept</td>
+                </tr>
+                
+                <tr>
+                    <td><a href="https://gematik.de/fhir/erp/1.6.5">1.6.5</a></td>
+                    <td>E-Rezept Workflow 1.6.5</td>
+                </tr>
+                
+                
+                <tr class="sequence">
+                    <td colspan="3">Current</td>
+                </tr>
+                
+                <tr>
+                    <td><a href="https://gematik.de/fhir/erp/build">current</a></td>
+                    <td>Continuous Integration Build (latest in version control)</td>
+                </tr>
+                
+                
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

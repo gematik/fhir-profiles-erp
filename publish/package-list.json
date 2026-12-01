@@ -1,0 +1,25 @@
+{
+    "package-id": "de.gematik.erezept-workflow.r4",
+    "canonical": "https://gematik.de/fhir/erp",
+    "title": "E-Rezept Workflow",
+    "introduction": "Dieser IG Beschreibt Datenmodelle für den E-Rezept-Fachdienst",
+    "list": [
+        {
+            "version": "1.6.5",
+            "desc": "E-Rezept Workflow 1.6.5",
+            "path": "https://gematik.de/fhir/erp/1.6.5",
+            "status": "release",
+            "current": false,
+            "date": "2026-12-01",
+            "sequence": "E-Rezept",
+            "fhirversion": "4.0.1"
+        },
+        {
+            "version": "current",
+            "desc": "Continuous Integration Build (latest in version control)",
+            "path": "https://gematik.de/fhir/erp/build",
+            "status": "ci-build",
+            "current": true
+        }
+    ]
+}
