@@ -6,7 +6,7 @@
   "status": "release",
   "mode": "milestone",
   "sequence": "E-Rezept",
-  "desc": "Dieser IG Beschreibt Datenmodelle für den E-Rezept-Fachdienst",
+  "desc": "E-Rezept Workflow 1.6.5",
   "first": true,
   "title" : "E-Rezept Workflow",
   "registry-description" : "Implementation Guide E-Rezept Workflow",
