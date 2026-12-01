@@ -1,95 +1,667 @@
-<html>
-
+<!doctype html>
+<html lang="de">
 <head>
-    <title>E-Rezept Workflow History</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-Rezept Workflow – Versionshistorie</title>
     <style>
+    :root {
+        color-scheme: light;
+        --ink: #172c3b;
+        --muted: #526774;
+        --accent: #285c96;
+        --line: #dbe4e4;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
     body {
-        font-family: verdana;
-        font-size: 12px;
-        width: 100%;
-        word-wrap: break-word;
-    }
-
-    table {
-        width: 100%;
-        background-color: transparent;
-        border-spacing: 0;
-    }
-
-    tr {
-        text-align: left;
-    }
-
-    table.history-grid {
-        font-size: 12px;
-        margin-bottom: 10px;
-        border: 1px solid silver;
-    }
-
-    table.history-grid th {
-        border: 1px solid silver;
-        padding: 3px;
-    }
-
-    table.history-grid td {
-        border: 1px solid silver;
-        padding: 3px;
-    }
-
-    table.history-grid tr.sequence {
-        background-color: #f9f9f9;
-        font-weight: bold;
-    }
-
-    thead {
-        background-color: #efefef;
+        margin: 0;
+        background: #fafbfc;
+        color: var(--ink);
+        font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        overflow-wrap: anywhere;
     }
 
     .container {
-        padding-left: 20%;
-        padding-right: 20%;
+        max-width: 1060px;
+        margin: auto;
+        padding: 24px 24px 64px;
+    }
+
+    .brand-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0 24px;
+    }
+
+    .brand-header img {
+        display: block;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: left;
+    }
+
+    .brand-caption {
+        color: var(--muted);
+        font-size: .75rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .page-header {
+        background: #6577a0;
+        color: white;
+        border-radius: 10px;
+        padding: 28px 32px;
+        margin-bottom: 28px;
+        border-bottom: 2px solid #7292b8;
+    }
+
+    .page-header .muted {
+        color: #dbe5f3;
+        max-width: 1005px;
+    }
+
+    .eyebrow {
+        color: #c4ddfb;
+        font-size: .75rem;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        font-weight: 650;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        line-height: 1.15;
+        letter-spacing: -.035em;
+        margin: 8px 0 12px;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    h3, h4 {
+        font-size: .85rem;
+        margin: 0;
+    }
+
+    p {
+        margin: 5px 0;
+    }
+
+    a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+    }
+
+    a:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible, summary:focus-visible {
+        outline: 3px solid #2864bd;
+        outline-offset: 4px;
+        border-radius: 3px;
+    }
+
+    .muted, .metadata, .package-id {
+        color: var(--muted);
+    }
+
+    .metadata {
+        font-size: .8rem;
+    }
+
+    .package-list {
+        display: grid;
+        gap: 16px;
+    }
+
+    .card {
+        padding: 20px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+    }
+
+    .package-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px 20px;
+        flex-wrap: wrap;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .package-title {
+        font-size: 1.1rem;
+    }
+
+    .package-id {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: .8rem;
+        margin: 0;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #edf3fc;
+        color: #244e81;
+        border: 1px solid #cedbef;
+        border-radius: 5px;
+        padding: 3px 10px;
+        font: 650 .85rem/1.4 ui-monospace, monospace;
+        text-decoration: none;
+    }
+
+    .release-channel {
+        padding-top: 12px;
+    }
+
+    .release-channel.preview {
+        border-top: 1px dashed var(--line);
+        margin-top: 12px;
+    }
+
+    .preview .badge {
+        background: #fff1da;
+        border-color: #eed5ae;
+        color: #785019;
+    }
+
+    .edition-row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 16px;
+        padding: 6px 0;
+    }
+
+    .edition-row.single-ig {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .edition-version {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .status-label {
+        color: var(--muted);
+        font-size: .72rem;
+    }
+
+    details {
+        margin-top: 8px;
+    }
+
+    summary {
+        cursor: pointer;
+        color: var(--accent);
+        font-size: .85rem;
+        font-weight: 600;
+        padding: 8px 0;
+    }
+
+    .count {
+        display: inline-block;
+        background: #edf2f1;
+        color: var(--muted);
+        border-radius: 5px;
+        padding: 0 6px;
+        margin-left: 4px;
+        font-size: .75rem;
+    }
+
+    .version-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .version-list li {
+        border-top: 1px solid var(--line);
+        padding: 8px 0;
+    }
+
+    .release-channel > .version-list > li:first-child {
+        border-top: 0;
+    }
+
+    .history-channel {
+        margin: 0 0 16px 14px;
+        position: relative;
+        border-left: 3px solid #668db8;
+    }
+
+    .history-channel::before {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 24px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #668db8;
+        border: 3px solid #fafbfc;
+    }
+
+    .history-channel.preview {
+        border-left-color: #c99b54;
+    }
+
+    .history-channel.preview::before {
+        background: #c99b54;
+    }
+
+    .history-channel > .metadata {
+        margin-top: 10px;
+    }
+
+    .build-card {
+        margin-bottom: 24px;
+        background: #f5f7fb;
+        border-color: #d6dfec;
+    }
+
+    .build-path {
+        font: .8rem/1.5 ui-monospace, monospace;
+    }
+
+    .package-family {
+        margin-bottom: 32px;
+        padding: 0 14px 14px;
+        background: white;
+        border: 1px solid #d6dfec;
+        border-radius: 10px;
+    }
+
+    .package-family .package-list {
+        gap: 12px;
+    }
+
+    .family-heading {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 16px 20px;
+        margin: -1px -15px 14px;
+        background: #6577a0;
+        color: white;
+        border-radius: 5px 5px 0 0;
+        border-left: 2px solid #7292b8;
+    }
+
+    .family-heading h2 {
+        font: 700 1.1rem/1.4 ui-monospace, monospace;
+    }
+
+    .family-heading .count {
+        background: #41638b;
+        color: #edf3fc;
+        padding: 2px 8px;
+    }
+
+    .ig-list-page .release-channel.preview {
+        margin-top: 8px;
+        padding-top: 8px;
+        font-size: .8rem;
+    }
+
+    .ig-list-page .preview h4 {
+        color: #785019;
+        font-size: .75rem;
+    }
+
+    .ig-list-page .preview .badge {
+        font-size: .75rem;
+        padding: 2px 7px;
+    }
+
+    .ig-list-page .preview .metadata {
+        font-size: .72rem;
+    }
+
+    .ig-list-page .preview .edition-row {
+        padding: 3px 0;
+        gap: 12px;
+    }
+
+    .ig-list-page .preview .version-list li {
+        padding: 4px 0;
+    }
+
+    .ig-list-page .preview summary {
+        font-size: .75rem;
+        padding: 5px 0;
+    }
+
+    .release-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+
+    .ig-name {
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    .preview .ig-name {
+        font-size: .75rem;
+    }
+
+    .package-family, .card, .page-header {
+        box-shadow: none;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 16px 14px 40px;
+        }
+
+        .brand-caption {
+            display: none;
+        }
+
+        .page-header {
+            padding: 22px;
+        }
+
+        .card {
+            padding: 16px;
+        }
+
+        .edition-row {
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .edition-version {
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .package-family {
+            padding: 0 8px 8px;
+        }
+
+        .family-heading {
+            margin: -1px -9px 10px;
+            padding: 12px 14px;
+        }
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+
+        .container {
+            max-width: none;
+            padding: 0;
+        }
+
+        .page-header {
+            background: white;
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        .page-header .muted, .eyebrow {
+            color: var(--muted);
+        }
+
+        .card {
+            break-inside: avoid;
+        }
+
+        .package-family {
+            background: white;
+        }
+
+        .family-heading {
+            background: #edf2f1;
+            color: var(--ink);
+        }
+
+        .family-heading .count {
+            background: white;
+            color: var(--muted);
+        }
+    }
+
+    .page-footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .75rem;
+    }
+    .history-intro {
+        margin-bottom: 16px;
+    }
+
+    .history-table-wrapper {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+    }
+
+    .publication-table {
+        width: 100%;
+        min-width: 700px;
+        border-collapse: collapse;
+        font-size: .85rem;
+        text-align: left;
+    }
+
+    .publication-table th,
+    .publication-table td {
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+    }
+
+    .publication-table thead {
+        background: #e8eff9;
+        color: #244e81;
+    }
+
+    .publication-table td:first-child {
+        white-space: nowrap;
+    }
+
+    .publication-table td:nth-child(4) {
+        width: 45%;
+    }
+
+    .publication-group {
+        background: #50739d;
+        color: white;
+    }
+
+    .publication-table .publication-group th {
+        padding: 10px 12px;
+    }
+
+    .group-status {
+        font-weight: 400;
+    }
+
+    .publication-status {
+        display: block;
+        margin-top: 5px;
+        color: #785019;
+        font-size: .75rem;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .publication-group.preview-group {
+        background: #fff1da;
+        color: #785019;
+    }
+    .history-section {
+        margin: 28px 0;
+        padding: 20px;
+        background: white;
+        border: 1px solid var(--line);
+        border-top: 4px solid #7292b8;
+        border-radius: 10px;
+    }
+
+    .history-section > h2 {
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+    }
+
+    .history-section > p {
+        margin-bottom: 16px;
+    }
+
+    .history-previews {
+        border-top-color: #c99b54;
+    }
+
+    @media (max-width: 600px) {
+        .history-section {
+            padding: 14px;
+        }
     }
 </style>
 </head>
-
 <body>
-    <div class="container">
-        <h1>E-Rezept Workflow History</h1>
-        <p>Dieser IG Beschreibt Datenmodelle f&uuml;r den E-Rezept-Fachdienst</p>
-
-        <table class="history-grid">
-            <thead>
-                <tr>
-                    <th width="100px">Version</th>
-                    <th>Beschreibung</th>
-                </tr>
-            </thead>
-            <tbody>
+<main class="container">
+    <div class="brand-header"><a href="https://www.gematik.de/" aria-label="gematik Startseite"><img src="https://gemspec.gematik.de/ig/assets/logo.svg" alt="gematik" width="180" height="60"></a><!--span class="brand-caption">FHIR · Package Publication</span--></div>
+    <header class="page-header">
+        <p class="eyebrow">Publication (Version) History</p>
+        <h1>E-Rezept Workflow</h1>
+        <p class="muted">Dieser IG Beschreibt Datenmodelle f&uuml;r den E-Rezept-Fachdienst</p>
+    </header>
+    
+    
+    
+    
+    <section class="history-section" aria-labelledby="current-heading">
+        <h2 id="current-heading">Aktuelle Versionen</h2>
+        <p class="muted">Aktuelle Veröffentlichung und Current / CI Build.</p>
+        <div class="history-table-wrapper" role="region" aria-label="Aktuelle Versionen" tabindex="0">
+            <table class="publication-table">
                 
-                <tr class="sequence">
-                    <td colspan="3">E-Rezept</td>
-                </tr>
-                
-                <tr>
-                    <td><a href="https://gematik.de/fhir/erp/1.6.5">1.6.5</a></td>
-                    <td>E-Rezept Workflow 1.6.5</td>
-                </tr>
-                
-                
-                <tr class="sequence">
-                    <td colspan="3">Current</td>
-                </tr>
-                
-                <tr>
-                    <td><a href="https://gematik.de/fhir/erp/build">current</a></td>
-                    <td>Continuous Integration Build (latest in version control)</td>
-                </tr>
+        <caption class="sr-only">Aktuelle Versionen</caption>
+        <thead>
+            <tr><th scope="col">Datum</th><th scope="col">IG-Version</th><th scope="col">FHIR-Version</th><th scope="col">Beschreibung</th><th scope="col">Links</th></tr>
+        </thead>
+    
+                <tbody>
+    <tr>
+        <td><span class="sr-only">Veröffentlicht: </span><time datetime="2026-12-01">01.12.2026</time></td>
+        <td>
+            <a class="badge" href="https://gematik.de/fhir/erp/1.6.5">1.6.5</a>
+            
                 
                 
-            </tbody>
-        </table>
-    </div>
+            
+        </td>
+        <td>4.0.1</td>
+        <td>E-Rezept Workflow 1.6.5</td>
+        <td><a href="https://gematik.de/fhir/erp/1.6.5" aria-label="Version 1.6.5 &ouml;ffnen">Öffnen ↗</a></td>
+    </tr>
+    
+    <tr>
+        <td>Current</td>
+        <td>
+            <a class="badge" href="https://gematik.de/fhir/erp/build">current</a>
+            <span class="status-label">CI Build</span>
+        </td>
+        <td>–</td>
+        <td>Continuous Integration Build (latest in version control)</td>
+        <td><a href="https://gematik.de/fhir/erp/build" aria-label="Version current &ouml;ffnen">Öffnen ↗</a></td>
+    </tr>
+    </tbody>
+            </table>
+        </div>
+    </section>
+    
+    
+    <section class="history-section" aria-labelledby="releases-heading">
+        <h2 id="releases-heading">Veröffentlichte IGs</h2>
+        <p class="muted">Alle regulären Veröffentlichungen nach Sequence.</p>
+        <div class="history-table-wrapper" role="region" aria-label="Veröffentlichte IGs" tabindex="0">
+            <table class="publication-table">
+                
+        <caption class="sr-only">Ver&ouml;ffentlichte IGs</caption>
+        <thead>
+            <tr><th scope="col">Datum</th><th scope="col">IG-Version</th><th scope="col">FHIR-Version</th><th scope="col">Beschreibung</th><th scope="col">Links</th></tr>
+        </thead>
+    
+                
+        
+        <tbody>
+            <tr class="publication-group"><th colspan="5" scope="rowgroup">E-Rezept <!--span class="group-status">(Aktuell)</span--></th></tr>
+            
+    <tr>
+        <td><span class="sr-only">Veröffentlicht: </span><time datetime="2026-12-01">01.12.2026</time></td>
+        <td>
+            <a class="badge" href="https://gematik.de/fhir/erp/1.6.5">1.6.5</a>
+            
+                
+                
+            
+        </td>
+        <td>4.0.1</td>
+        <td>E-Rezept Workflow 1.6.5</td>
+        <td><a href="https://gematik.de/fhir/erp/1.6.5" aria-label="Version 1.6.5 &ouml;ffnen">Öffnen ↗</a></td>
+    </tr>
+    
+        </tbody>
+        
+    
+            </table>
+        </div>
+    </section>
+    
+    
+    
+    
+    <footer class="page-footer">
+    <span>© 2026 gematik</span>
+    <span>Zuletzt aktualisiert: <time datetime="2026-12-01T10:28:06.171781+01:00">01.12.2026, 10:28 Uhr (CET)</time></span>
+</footer>
+</main>
 </body>
-
 </html>
