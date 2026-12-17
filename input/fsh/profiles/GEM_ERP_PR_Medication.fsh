@@ -11,15 +11,12 @@ Description: "Verarbeitet medizinische Informationen über das eingelöste Rezep
 * extension[drugCategory] MS
 
 * extension[normSizeCode] MS
-* extension[normSizeCode] ^type[0].profile[0] = "http://fhir.de/StructureDefinition/normgroesse|1.5.4" //TODO: Remove with next minor version
 * extension[packaging] MS
 * extension[manufacturingInstructions] MS
 * extension[type] MS
 
 * amount.numerator.extension[totalQuantity] MS
 * amount.numerator.extension[packagingSize] MS
-
-* form.coding[ifaDarreichungsform] 0..0 //TODO: Remove for 1.7.0
 
 * ingredient MS
   * itemCodeableConcept ^short = "Komponente in codierter Form" // Diese Zeile ist notwendig, um den HAPI-Validator-Fehler zu vermeiden

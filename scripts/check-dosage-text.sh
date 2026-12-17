@@ -12,7 +12,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 RESOURCES_DIR="${1:-$REPO_ROOT/fsh-generated/resources}"
-DOSAGE_SCRIPT="${DOSAGE_SCRIPT:-$SCRIPT_DIR/medication-dosage-to-text-1.0.1.py}"
+DOSAGE_SCRIPT="${DOSAGE_SCRIPT:-$SCRIPT_DIR/medication-dosage-to-text-2.0.0.py}"
 PYTHON="${PYTHON:-python3}"
 EXT_URL_PREFIX="http://hl7.org/fhir/5.0/StructureDefinition/extension-"
 EXT_URL_SUFFIX=".renderedDosageInstruction"

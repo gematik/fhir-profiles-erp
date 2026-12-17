@@ -11,11 +11,11 @@ license: Apache-2.0
 language: de
 
 experimental: false
-status: active # draft | active | retired | unknown
-version: 1.6.5
-date: 2026-12-01
+status: draft # draft | active | retired | unknown
+version: 1.7.0
+date: 2027-02-23
 
-copyrightYear: 2026+
+copyrightYear: 2027+
 copyright: gematik GmbH / Dieser Implementation Guide ist lizenziert unter [Apache License](./license.html), Version 2.0.
 releaseLabel: release # ci-build, ballot, release
 
@@ -26,8 +26,8 @@ publisher:
 
 dependencies:
   hl7.fhir.extensions.r5: 4.0.1
-  de.basisprofil.r4: 1.5.4
-  de.gematik.ti: 1.4.1
+  de.basisprofil.r4: 1.6.0
+  de.gematik.ti: 1.5.0
 
 applyExtensionMetadataToRoot: false
 

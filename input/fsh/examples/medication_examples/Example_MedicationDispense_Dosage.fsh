@@ -10,7 +10,7 @@ Description: "Beispiel für eine Medikamentenabgabe mit vollständigen Angaben u
 * performer.actor.identifier.value = "3-SMC-B-Testkarte-883110000095957"
 * insert Date(whenHandedOver)
 * medicationReference = Reference(SumatripanMedication)
-* insert RenderedDosageText("1-0-2-0 Stück")
+* insert RenderedDosageText("täglich: 1-0-2-0 Stück")
 * dosageInstruction[+]
   * timing.repeat
     * when[+] = #EVE
@@ -100,7 +100,7 @@ Description: "Beispiel für eine Medikamentenabgabe mit vollständigen Angaben u
 * performer.actor.identifier.value = "3-SMC-B-Testkarte-883110000095957"
 * insert Date(whenHandedOver)
 * medicationReference = Reference(SumatripanMedication)
-* insert RenderedDosageText("alle 2 Tage: 08:00 Uhr — je 1 Stück; 18:00 Uhr — je 2 Stück")
+* insert RenderedDosageText("alle 2 Tage: 08:00 Uhr — je 1 Stück\, 18:00 Uhr — je 2 Stück")
 * dosageInstruction[+]
   * timing.repeat
     * frequency = 1

@@ -2,6 +2,8 @@
  
 # Release Notes E-Rezept Workflow
 
+## Release 1.7.5 (2027-02-23)
+
 ## Release 1.6.5 (2026-11-27)
 - `Dependencies`: Aktualisierung der Abhängigkeiten von ePA Medication zu TI-Common 1.4.1 um die Bugfixes für die strukturierte Dosierung zu beziehen (de.fhir.medication 1.0.8)
 - Entfernen von GEM_ERP_PR_AccessCode und GEM_ERP_PR_Secret, da TI-Common die Profile TIFlowAccessCode und TIFlowSecret mit gleicher SID bereitstellt
