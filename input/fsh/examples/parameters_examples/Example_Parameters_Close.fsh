@@ -1,7 +1,7 @@
 Instance: ExampleCloseInputParameters
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Beispiel Close-Parameter"
+Title: "Einfache Dispensierung (close)"
 Description: "Beispiel für Eingabeparameter der Close-Operation mit einfacher Medikamentenabgabe"
 * parameter[rxDispensation]
   * name = "rxDispensation"
@@ -14,7 +14,7 @@ Description: "Beispiel für Eingabeparameter der Close-Operation mit einfacher M
 
 Instance: ExampleCloseInputParametersMultipleMedicationDispenses
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
-Title: "Beispiel Close-Parameter mit mehreren MedicationDispenses"
+Title: "Dispensierung mit mehreren MedicationDispenses (close)"
 Description: "Beispiel für Eingabeparameter der Close-Operation mit mehreren Medikamentenabgaben"
 Usage: #example
 * parameter[rxDispensation][+]
@@ -37,7 +37,7 @@ Usage: #example
 Instance: ExampleCloseInputParametersKombipackung
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Beispiel Close-Parameter für Kombipackung"
+Title: "Dispensierung für Kombipackung (close)"
 Description: "Beispiel für Eingabeparameter der Close-Operation für eine Kombipackung"
 * parameter[rxDispensation]
   * name = "rxDispensation"
@@ -51,7 +51,7 @@ Description: "Beispiel für Eingabeparameter der Close-Operation für eine Kombi
 Instance: ExampleCloseInputParametersRezeptur
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters"
+Title: "Dispensierung für eine Rezeptur (close)"
 Description: "Beispiel für Eingabeparameter der Close-Operation für eine Rezeptur"
 * parameter[rxDispensation]
   * name = "rxDispensation"
@@ -65,7 +65,7 @@ Description: "Beispiel für Eingabeparameter der Close-Operation für eine Rezep
 Instance: ExampleCloseInputParametersDiGA
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters"
+Title: "Freischaltcode einer DiGA (close)"
 Description: "Beispiel für Eingabeparameter der Close-Operation für eine DiGA"
 * parameter[rxDispensation]
   * name = "rxDispensation"
@@ -77,7 +77,7 @@ Description: "Beispiel für Eingabeparameter der Close-Operation für eine DiGA"
 Instance: INVALID-ExampleCloseInputParametersWithoutMedication
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters"
+Title: "Example Close Parameters (close)"
 * parameter[rxDispensation]
   * name = "rxDispensation"
   * part[medicationDispense]
@@ -87,7 +87,7 @@ Title: "Example Close Parameters"
 Instance: INVALID-ExampleCloseInputParametersWithoutMedicationDispense
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters"
+Title: "Example Close Parameters (close)"
 * parameter[rxDispensation]
   * name = "rxDispensation"
   * part[medication]
@@ -97,14 +97,14 @@ Title: "Example Close Parameters"
 Instance: INVALID-ExampleCloseInputParametersNoParts
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters"
+Title: "Example Close Parameters (close)"
 * parameter[rxDispensation]
   * name = "rxDispensation"
 
 Instance: INVALID-ExampleCloseInputParametersReferenceWrong
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters"
+Title: "Example Close Parameters (close)"
 * parameter[rxDispensation]
   * name = "rxDispensation"
   * part[medicationDispense]
@@ -117,7 +117,7 @@ Title: "Example Close Parameters"
 Instance: INVALID-ExampleCloseInputParametersReferenceWrongMultiple
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters"
+Title: "Example Close Parameters (close)"
 * parameter[rxDispensation][+]
   * name = "rxDispensation"
   * part[medicationDispense]

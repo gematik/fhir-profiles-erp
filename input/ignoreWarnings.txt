@@ -37,6 +37,7 @@ Das CodeSystem https://fhir.kbv.de/CodeSystem/%
 Canonical URL 'https://fhir.kbv.de/ValueSet/%
 A definition for CodeSystem 'http://fhir.de/CodeSystem/ifa/pzn' could not be found%
 A definition for CodeSystem 'http://fhir.de/CodeSystem/ask' could not be found%
+Das CodeSystem http://fhir.de/CodeSystem/ifa/pzn%
 
 # SNOMED CT: keine deutschen Displays auf dem Terminologieserver verfügbar
 There are no valid display names found for the code http://snomed.info/sct#%

@@ -1,7 +1,7 @@
 Instance: ExampleDispenseInputParameters
 InstanceOf: GEM_ERP_PR_PAR_DispenseOperation_Input
 Usage: #example
-Title: "Example Dispense Parameters"
+Title: "Einfache Dispensierung (dispense)"
 Description: "Beispiel für Eingabeparameter der Dispense-Operation mit einfacher Medikamentenabgabe"
 * parameter[rxDispensation]
   * name = "rxDispensation"
@@ -15,7 +15,7 @@ Description: "Beispiel für Eingabeparameter der Dispense-Operation mit einfache
 Instance: ExampleDispenseInputParametersMultipleMedicationDispenses
 InstanceOf: GEM_ERP_PR_PAR_DispenseOperation_Input
 Usage: #example
-Title: "Example Dispense Parameters"
+Title: "Dispensierung mit mehreren MedicationDispenses (dispense)"
 Description: "Beispiel für Eingabeparameter der Dispense-Operation mit mehreren Medikamentenabgaben"
 * parameter[rxDispensation][+]
   * name = "rxDispensation"
@@ -37,7 +37,7 @@ Description: "Beispiel für Eingabeparameter der Dispense-Operation mit mehreren
 Instance: ExampleDispenseInputParametersKombipackung
 InstanceOf: GEM_ERP_PR_PAR_DispenseOperation_Input
 Usage: #example
-Title: "Example Dispense Parameters"
+Title: "Dispensierung für Kombipackung (dispense)"
 Description: "Beispiel für Eingabeparameter der Dispense-Operation für eine Kombipackung"
 * parameter[rxDispensation]
   * name = "rxDispensation"
