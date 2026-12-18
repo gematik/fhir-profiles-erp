@@ -48,7 +48,6 @@ Description: "Example of a Medication Dispense for DiGAs which has no redeem cod
 * note.text = "Freischaltcode für DiGA konnte nicht erstellt werden"
 * medicationReference.extension[data-absent-reason].valueCode = #asked-declined
 
-/*
 Instance: INVALID-Example-MedicationDispense-DiGA-Only-Name
 InstanceOf: GEM_ERP_PR_MedicationDispense_DiGA
 Usage: #example
@@ -64,7 +63,7 @@ Description: "Example of a Medication Dispense for DiGAs only stating the name o
 * insert Date(whenHandedOver)
 * medicationReference.display = "Gematico Diabetestherapie"
 
-Instance: INVALID-Example-MedicationDispense-DiGA-MissingNote
+Instance: INV-C-workflow-medicationdispense-redeemcode-1
 InstanceOf: GEM_ERP_PR_MedicationDispense_DiGA
 Usage: #example
 Title: "Invalid MedicationDispense for missing Note"
@@ -78,7 +77,7 @@ Description: "A Note needs to be provided if no redeem code is provided."
 * insert Date(whenHandedOver)
 * medicationReference.extension[data-absent-reason].valueCode = #asked-declined
 
-Instance: INVALID-Example-MedicationDispense-DiGA-MissingDataAbsentReason
+Instance: INV-C-workflow-medicationdispense-redeemcode-2
 InstanceOf: GEM_ERP_PR_MedicationDispense_DiGA
 Usage: #example
 Title: "Invalid MedicationDispense for missing DataAbsentReason"
@@ -93,7 +92,7 @@ Description: "A DataAbsentReason needs to be provided if no redeem code is provi
 * note.text = "Freischaltcode für DiGA konnte nicht erstellt werden"
 * medicationReference.display = "whitespace"
 
-Instance: INVALID-Example-MedicationDispense-Missing-DiGA-Name
+Instance: INV-C-workflow-medicationdispense-redeemcode-3-01-of-03
 InstanceOf: GEM_ERP_PR_MedicationDispense_DiGA
 Usage: #example
 Title: "Invalid Medication Dispense DiGA. Missing Name"
@@ -109,7 +108,7 @@ Description: "When a redeem code is provided, the name of the DiGA is mandatory.
 * medicationReference.identifier.system = $cs-pzn
 * medicationReference.identifier.value = "12345678"
 
-Instance: INVALID-Example-MedicationDispense-Missing-DiGA-PZN
+Instance: INV-C-workflow-medicationdispense-redeemcode-3-02-of-03
 InstanceOf: GEM_ERP_PR_MedicationDispense_DiGA
 Usage: #example
 Title: "Invalid Medication Dispense DiGA. Missing DiGA-PZN"
@@ -124,7 +123,7 @@ Description: "When a redeem code is provided, the DiGA-PZN is mandatory."
 * insert Date(whenHandedOver)
 * medicationReference.display = "Gematico Diabetestherapie"
 
-Instance: INVALID-Example-MedicationDispense-Missing-DiGA-Name-And-PZN
+Instance: INV-C-workflow-medicationdispense-redeemcode-3-03-of-03
 InstanceOf: GEM_ERP_PR_MedicationDispense_DiGA
 Usage: #example
 Title: "Invalid Medication Dispense DiGA. Missing Name and DiGA-PZN"
@@ -138,5 +137,3 @@ Description: "When a redeem code is provided, the Name and DiGA-PZN are mandator
 * performer.actor.identifier.value = "8-SMC-B-Testkarte-883110000095957"
 * insert Date(whenHandedOver)
 * medicationReference.display = "whitespace"
-
-*/
