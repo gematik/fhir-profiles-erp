@@ -41,6 +41,19 @@ After successfull installation run to build the resources:
 sushi ./Resources
 ```
 
+### Negative Beispiele
+
+Negative Beispiele werden mit einem eindeutigen Marker benannt und sind keine gültigen Nutzungsempfehlungen:
+
+- gezielte Error-Constraint-Tests: `INV-C-<ConstraintKey>[-<Ressourcentyp>][-<nn>-of-<gesamt>]`; die Kurzformen `Dispense`, `Request` und `Statement` halten lange FHIR-IDs unter dem FHIR-Limit
+- allgemeine ungültige Tests: `INV-<Beschreibung>-<ResourceType>` oder Legacy-Namen `INVALID-*`
+- nicht unterstützte Features: `Unsupported-*`
+- Warnungsbeispiele: `Warning-*` oder `W-*`
+
+Der Publisher erzeugt Ressourcennamen zusätzlich mit dem FHIR-Ressourcentyp, zum Beispiel `MedicationDispense-INV-C-workflow-abgabeDatumsFormat-MedicationDispense-01-of-02.json`. Die Skripte erkennen dieses Muster sowie die Legacy-Namen `INVALID-*`, `Invalid-*` und `INV-*`.
+
+Die [Dokumentation der negativen Beispiele](./input/pagecontent/negative-examples.md) beschreibt Kategorien und automatisierten QA-Check.
+
 ## License
 
 Copyright 2022-2025 gematik GmbH

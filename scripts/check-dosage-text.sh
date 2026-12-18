@@ -38,6 +38,15 @@ checked=0
 passed=0
 failed=0
 
+example_category() {
+  "$PYTHON" - "$SCRIPT_DIR" "$1" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from negative_example_utils import classify_example
+print(classify_example(sys.argv[2])[0])
+PY
+}
+
 while IFS= read -r -d '' file; do
   resource_type="$(jq -r '.resourceType // empty' "$file" 2>/dev/null)"
   case "$resource_type" in
@@ -46,6 +55,17 @@ while IFS= read -r -d '' file; do
   esac
 
   name="$(basename "$file")"
+  if ! category="$(example_category "$name")"; then
+    echo "ERROR: Could not classify example: $name" >&2
+    exit 2
+  fi
+  case "$category" in
+    invalid-*)
+      echo "SKIP  $name: negative test example"
+      continue
+      ;;
+  esac
+
   ext_url="${EXT_URL_PREFIX}${resource_type}${EXT_URL_SUFFIX}"
 
   expected="$(jq -r --arg url "$ext_url" \

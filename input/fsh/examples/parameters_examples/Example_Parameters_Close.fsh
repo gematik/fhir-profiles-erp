@@ -73,38 +73,22 @@ Description: "Beispiel für Eingabeparameter der Close-Operation für eine DiGA"
     * name = "medicationDispense"
     * resource = Example-MedicationDispense-DiGA-Name-And-PZN
 
-/*
-Instance: INVALID-ExampleCloseInputParametersWithoutMedication
+Instance: INV-C-workflow-parameters-close-medication-exists
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters (close)"
+Title: "UNGÜLTIG: Medication fehlt trotz Referenz (close)"
+Description: "Gezielter Negativtest fuer workflow-parameters-close-medication-exists"
 * parameter[rxDispensation]
   * name = "rxDispensation"
   * part[medicationDispense]
     * name = "medicationDispense"
-    * resource = Example-MedicationDispense-Without-Medication
+    * resource = Example-MedicationDispense
 
-Instance: INVALID-ExampleCloseInputParametersWithoutMedicationDispense
+Instance: INV-C-workflow-parameters-close-dispense-medication-references
 InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
 Usage: #example
-Title: "Example Close Parameters (close)"
-* parameter[rxDispensation]
-  * name = "rxDispensation"
-  * part[medication]
-    * name = "medication"
-    * resource = SimpleMedication
-
-Instance: INVALID-ExampleCloseInputParametersNoParts
-InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
-Usage: #example
-Title: "Example Close Parameters (close)"
-* parameter[rxDispensation]
-  * name = "rxDispensation"
-
-Instance: INVALID-ExampleCloseInputParametersReferenceWrong
-InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
-Usage: #example
-Title: "Example Close Parameters (close)"
+Title: "UNGÜLTIG: Medication-Referenz stimmt nicht überein (close)"
+Description: "Gezielter Negativtest fuer workflow-parameters-close-dispense-medication-references"
 * parameter[rxDispensation]
   * name = "rxDispensation"
   * part[medicationDispense]
@@ -113,25 +97,3 @@ Title: "Example Close Parameters (close)"
   * part[medication]
     * name = "medication"
     * resource = SimpleMedication
-
-Instance: INVALID-ExampleCloseInputParametersReferenceWrongMultiple
-InstanceOf: GEM_ERP_PR_PAR_CloseOperation_Input
-Usage: #example
-Title: "Example Close Parameters (close)"
-* parameter[rxDispensation][+]
-  * name = "rxDispensation"
-  * part[medicationDispense]
-    * name = "medicationDispense"
-    * resource = Example-MedicationDispense
-  * part[medication]
-    * name = "medication"
-    * resource = Medication-Without-Strength-Code
-* parameter[rxDispensation][+]
-  * name = "rxDispensation"
-  * part[medicationDispense]
-    * name = "medicationDispense"
-    * resource = Example-MedicationDispense-2
-  * part[medication]
-    * name = "medication"
-    * resource = SumatripanMedication
-*/

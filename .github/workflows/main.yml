@@ -71,6 +71,12 @@ jobs:
             # Struktur: fileName|messageId|detailsWildcard|location
             ImplementationGuide-de.gematik.erezept-workflow.r4.json
 
+      - name: Generate Negative Example Matrix
+        run: python3 scripts/generate-negative-example-matrix.py fsh-generated/resources input/includes
+
+      - name: Check Negative Examples
+        run: python3 scripts/check-negative-examples.py --resources fsh-generated/resources --validation-json validation.json
+
       - name: Check for Uncommitted Changes
         working-directory: ${{ github.workspace }}
         run: |
