@@ -51,9 +51,9 @@ Beschreibung im Format `Constraint-Key – Fehlerbeschreibung`.
 Der lokale Build läuft mit `fhirscripts build pipeline`. Die CI verwendet dieselben
 zwei Aufrufe von [scripts/profile-tests.py](scripts/profile-tests.py).
 
-1. `python3 scripts/profile-tests.py prepare` kompiliert die Testfälle mit SUSHI
+1. `python3 scripts/profile-tests.py build` kompiliert die Testfälle mit SUSHI
    unter `build/profile-tests/`. Nach erfolgreicher Generierung wird dieser
-   Unterordner gelöscht. Bei Fehlern bleibt er bis zum nächsten `prepare` erhalten.
+   Unterordner gelöscht. Bei Fehlern bleibt er bis zum nächsten `build` erhalten.
    Git ignoriert `/build/`. Die im Testplan aufgeführten JSON-Dateien
    werden nach `tests/profiles/` kopiert und für Liquid unter `input/data/` bereitgestellt. Für die XML-Ansicht nutzt
    `scripts/ProfileXml.java` die FHIR-R4-Bibliothek aus `input-cache/publisher.jar`

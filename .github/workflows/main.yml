@@ -78,7 +78,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y jekyll
           curl -fsSL --retry 3 https://github.com/HL7/fhir-ig-publisher/releases/download/3.0.11/publisher.jar -o input-cache/publisher.jar
-          python3 scripts/profile-tests.py prepare
+          python3 scripts/profile-tests.py build
           java -Xmx5g -jar input-cache/publisher.jar -ig . -no-sushi -tx n/a
           python3 scripts/profile-tests.py results
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare FSH fixtures before the Publisher and show its results afterwards."""
+"""Build FSH fixtures before the Publisher and show its results afterwards."""
 import json
 import shutil
 import subprocess
@@ -21,7 +21,7 @@ def cases(path):
             yield (profile["url"], test["source"]), test
 
 
-def prepare(work, plan):
+def build(work, plan):
     # Compile separately so invalid resources never enter the published package.
     shutil.copytree(ROOT / "input/fsh", work / "input/fsh")
     shutil.copytree(ROOT / "tests/fsh", work / "input/fsh/negative")
@@ -106,14 +106,14 @@ def results(plan):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("prepare", "results"):
-        sys.exit("Usage: profile-tests.py prepare|results")
+    if len(sys.argv) != 2 or sys.argv[1] not in ("build", "results"):
+        sys.exit("Usage: profile-tests.py build|results")
     plan = dict(cases(TESTS / "tests.json"))
-    if sys.argv[1] == "prepare":
+    if sys.argv[1] == "build":
         # Keep failed builds available for inspection until the next run.
         if BUILD.exists():
             shutil.rmtree(BUILD)
-        prepare(BUILD, plan)
+        build(BUILD, plan)
         shutil.rmtree(BUILD)
     else:
         results(plan)
