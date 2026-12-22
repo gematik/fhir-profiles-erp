@@ -41,6 +41,32 @@ After successfull installation run to build the resources:
 sushi ./Resources
 ```
 
+### Negative Beispiele
+
+Die [FSH-Testfälle](tests/fsh/) bleiben getrennt von den regulären Beispielen.
+Für jeden Test steht im [Testplan](tests/profiles/tests.json) unter der Profil-URL
+der von SUSHI erzeugte Dateiname als `source`, dazu `valid: false` und eine
+Beschreibung im Format `Constraint-Key – Fehlerbeschreibung`.
+
+Der lokale Build läuft mit `fhirscripts build pipeline`. Die CI verwendet dieselben
+zwei Aufrufe von [scripts/profile-tests.py](scripts/profile-tests.py).
+
+1. `python3 scripts/profile-tests.py build` kompiliert die Testfälle mit SUSHI
+   unter `build/profile-tests/`. Nach erfolgreicher Generierung wird dieser
+   Unterordner gelöscht. Bei Fehlern bleibt er bis zum nächsten `build` erhalten.
+   Git ignoriert `/build/`. Die im Testplan aufgeführten JSON-Dateien
+   werden nach `tests/profiles/` kopiert und für Liquid unter `input/data/` bereitgestellt. Für die XML-Ansicht nutzt
+   `scripts/ProfileXml.java` die FHIR-R4-Bibliothek aus `input-cache/publisher.jar`
+   und prüft das Ergebnis durch erneutes Einlesen. Dafür wird ein JDK ab 17 benötigt.
+2. Der IG Publisher validiert die Testfälle und schreibt `tests/profiles/tests.out.json`.
+3. `python3 scripts/profile-tests.py results` ergänzt Status und Fehlermeldungen
+   in `output/de/negative-examples.html` sowie in `output/full-ig.zip`.
+   Python aktualisiert das Archiv mit `zipfile`. Ein externes ZIP-Programm entfällt.
+   Bei abweichender Gültigkeit schlägt der Schritt fehl.
+
+`valid: false` prüft die Ungültigkeit. Der angegebene Constraint-Key dient der
+Dokumentation und wird dabei nicht automatisch abgeglichen.
+
 ## License
 
 Copyright 2022-2025 gematik GmbH

@@ -12,5 +12,7 @@ build:
     - shell: ./scripts/generate-heading-links-js.sh
     - sushi
     - shell: ./scripts/check-dosage-text.sh
+    - shell: python3 scripts/profile-tests.py build
     - igpub
+    - shell: python3 scripts/profile-tests.py results
     - igpub_qa

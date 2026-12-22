@@ -17,7 +17,7 @@ date: 2027-02-23
 
 copyrightYear: 2027+
 copyright: gematik GmbH / Dieser Implementation Guide ist lizenziert unter [Apache License](./license.html), Version 2.0.
-releaseLabel: release # ci-build, ballot, release
+releaseLabel: ci-build # ci-build, ballot, release
 
 publisher:
   name: gematik GmbH
@@ -34,6 +34,8 @@ applyExtensionMetadataToRoot: false
 pages:
   index.md:
     title: Home
+  negative-examples.md:
+    title: Negative Beispiele
   downloads.md:
     title: "Downloads"
   release-notes.md:
@@ -45,6 +47,7 @@ pages:
 
 menu:
   Home: index.html
+  Negative Beispiele: negative-examples.html
   Über:
     Downloads: downloads.html
     Abhängigkeiten: dependencies.html
@@ -53,6 +56,7 @@ menu:
   FHIR-Artefakte: artifacts.html
 
 parameters:
+  profile-test-cases: tests/profiles/tests.json
   path-pages:
     - input/content
   shownav: true

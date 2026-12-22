@@ -1,15 +1,29 @@
 == Suppressed Messages ==
 
-# Die beiden TI-Medication-Profile aus de.gematik.ti 1.4.1 können dieselbe Ressource abdecken.
+# de.gematik.ti 1.5.0: Die PZN-Zutaten dieser Beispiele erfüllen beide zulässigen
+# Zielprofile. Der Publisher meldet dies an der Ressource und an der Referenz.
 Es wurden mehrere passende Profile unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp
-%unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.4.1
+Es wurden mehrere übereinstimmende Profile für #Augentropfen unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.5.0
+Es wurden mehrere übereinstimmende Profile für #MedicationDexpanthenol unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.5.0
+Es wurden mehrere übereinstimmende Profile für #MedicationDexpanthenol-FD unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.5.0
+Es wurden mehrere übereinstimmende Profile für #MedicationHydrocortison unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.5.0
+Es wurden mehrere übereinstimmende Profile für #MedicationHydrocortison-FD unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.5.0
+Es wurden mehrere übereinstimmende Profile für #NasenSpray unter den Auswahlmöglichkeiten gefunden: https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp|1.5.0
+
+# de.fhir.medication 2.0.0: MaxDoseSameUnitAsDose aus DosageDgMP enthält
+# äußere Zeilenumbrüche. Nur die beiden geerbten Snapshot-Ausdrücke ausnehmen.
+%StructureDefinition.snapshot.element[70].constraint[24].expression: Wert sollte nicht mit Leerzeichen beginnen oder enden
+%StructureDefinition.snapshot.element[91].constraint[24].expression: Wert sollte nicht mit Leerzeichen beginnen oder enden
 
 # Begleitender Hinweis zu den beiden überlappenden TI-Medication-Profilen.
 The contained resource matched more than one of the allowed profiles (https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp, https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pzn-ingredient-dgmp)
 # Die PZN-Zutaten werden zusätzlich gegen das alternative Product-Profil geprüft.
-Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1 überein. (validating against https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.4.1 [TIMedicationPharmaceuticalProductDgMP])
+%/*Medication/MedicationHydrocortison*/.code.coding[0]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 überein. (validating against https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 [TIMedicationPharmaceuticalProductDgMP])
+%/*Medication/MedicationDexpanthenol*/.code.coding[0]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 überein. (validating against https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 [TIMedicationPharmaceuticalProductDgMP])
+%/*Medication/MedicationHydrocortison-FD*/.code.coding[0]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 überein. (validating against https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 [TIMedicationPharmaceuticalProductDgMP])
+%/*Medication/MedicationDexpanthenol-FD*/.code.coding[0]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 überein. (validating against https://gematik.de/fhir/ti/StructureDefinition/ti-medication-pharmaceutical-product-dgmp|1.5.0 [TIMedicationPharmaceuticalProductDgMP])
 # Die EDQM-Darreichungsform in den beiden Beispielen nutzt das offene Slicing von Medication.form.coding.
-Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Medication|1.6.5 überein.
+%Medication.form.coding[0]: Dieses Element stimmt mit keinem bekannten Slicedefined in the profile https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Medication|1.7.0 überein.
 
 # $create und $activate verwenden Parameters. Ihre Eingabeparameter stehen in der OperationDefinition.
 The 'in' profile does not have a parameter 'ePrescription' but it is in the parameters list in the operation definition

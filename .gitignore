@@ -12,3 +12,9 @@ template/
 fsh-generated/
 scripts/config.sh
 build-record.yaml
+tests/profiles/tests.out.json
+tests/profiles/*-INV*.json
+input/data/profileTests.json
+input/data/profileResources.json
+__pycache__/
+/build/

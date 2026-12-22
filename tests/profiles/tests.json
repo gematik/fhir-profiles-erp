@@ -1,0 +1,89 @@
+{
+  "profiles": [
+    {
+      "url": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Communication_DispReq",
+      "tests": [
+        {
+          "source": "Communication-INV-C-workflow-communication-payload-1.json",
+          "valid": false,
+          "description": "workflow-communication-payload-1 – Bei der Zuweisung fehlt der erforderliche Payload."
+        }
+      ]
+    },
+    {
+      "url": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_MedicationDispense",
+      "tests": [
+        {
+          "source": "MedicationDispense-INV-C-DosageDoseValuePositive.json",
+          "valid": false,
+          "description": "DosageDoseValuePositive – Die Einzeldosis beträgt −1 Stück."
+        },
+        {
+          "source": "MedicationDispense-INV-C-TimingValuesPositive.json",
+          "valid": false,
+          "description": "TimingValuesPositive – Die Dauer beträgt −3 Tage."
+        },
+        {
+          "source": "MedicationDispense-INV-C-workflow-abgabeDatumsFormat.json",
+          "valid": false,
+          "description": "workflow-abgabeDatumsFormat – Im Abgabedatum 2026-01 fehlt der Tag."
+        },
+        {
+          "source": "MedicationDispense-INV-C-workflow-dosageExtensionBeiDosierung.json",
+          "valid": false,
+          "description": "workflow-dosageExtensionBeiDosierung – Zur Dosierung fehlen der generierte Text und die Angaben zur Generierung."
+        }
+      ]
+    },
+    {
+      "url": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_MedicationDispense_DiGA",
+      "tests": [
+        {
+          "source": "MedicationDispense-INV-C-workflow-medicationdispense-redeemcode-1.json",
+          "valid": false,
+          "description": "workflow-medicationdispense-redeemcode-1 – Ohne Freischaltcode fehlt die erforderliche Notiz."
+        },
+        {
+          "source": "MedicationDispense-INV-C-workflow-medicationdispense-redeemcode-2.json",
+          "valid": false,
+          "description": "workflow-medicationdispense-redeemcode-2 – Ohne Freischaltcode fehlt die Angabe zum Grund für die fehlenden Daten."
+        },
+        {
+          "source": "MedicationDispense-INV-C-workflow-medicationdispense-redeemcode-3-01-of-03.json",
+          "valid": false,
+          "description": "workflow-medicationdispense-redeemcode-3 – Zum Freischaltcode ist die PZN angegeben, aber der Name fehlt."
+        },
+        {
+          "source": "MedicationDispense-INV-C-workflow-medicationdispense-redeemcode-3-02-of-03.json",
+          "valid": false,
+          "description": "workflow-medicationdispense-redeemcode-3 – Zum Freischaltcode ist der Name angegeben, aber die PZN fehlt."
+        },
+        {
+          "source": "MedicationDispense-INV-C-workflow-medicationdispense-redeemcode-3-03-of-03.json",
+          "valid": false,
+          "description": "workflow-medicationdispense-redeemcode-3 – Der Platzhalter „whitespace“ ersetzt die fehlende PZN nicht."
+        },
+        {
+          "source": "MedicationDispense-INVALID-Example-MedicationDispense-DiGA-Only-Name.json",
+          "valid": false,
+          "description": "workflow-medicationdispense-redeemcode-3 – Die DiGA ist nur über ihren Namen angegeben. Die PZN fehlt."
+        }
+      ]
+    },
+    {
+      "url": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_PAR_CloseOperation_Input",
+      "tests": [
+        {
+          "source": "Parameters-INV-C-workflow-parameters-close-dispense-medication-references.json",
+          "valid": false,
+          "description": "workflow-parameters-close-dispense-medication-references – Die Referenz verweist auf ein anderes Arzneimittel als das übermittelte."
+        },
+        {
+          "source": "Parameters-INV-C-workflow-parameters-close-medication-exists.json",
+          "valid": false,
+          "description": "workflow-parameters-close-medication-exists – Für die Referenz fehlt die Medication-Ressource."
+        }
+      ]
+    }
+  ]
+}

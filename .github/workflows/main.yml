@@ -71,6 +71,17 @@ jobs:
             # Struktur: fileName|messageId|detailsWildcard|location
             ImplementationGuide-de.gematik.erezept-workflow.r4.json
 
+      - name: Run HL7 IG Publisher profile tests
+        run: |
+          npm install --global fsh-sushi@3.16.5
+          mkdir -p input-cache
+          sudo apt-get update
+          sudo apt-get install -y jekyll
+          curl -fsSL --retry 3 https://github.com/HL7/fhir-ig-publisher/releases/download/3.0.11/publisher.jar -o input-cache/publisher.jar
+          python3 scripts/profile-tests.py build
+          java -Xmx5g -jar input-cache/publisher.jar -ig . -no-sushi -tx n/a
+          python3 scripts/profile-tests.py results
+
       - name: Check for Uncommitted Changes
         working-directory: ${{ github.workspace }}
         run: |
