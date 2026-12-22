@@ -4,11 +4,13 @@ import json
 import shutil
 import subprocess
 import sys
-import tempfile
 from html import escape
 from pathlib import Path
+from uuid import uuid4
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / "build/profile-tests"
 TESTS = ROOT / "tests/profiles"
 PAGE = "de/negative-examples.html"
 
@@ -25,7 +27,11 @@ def prepare(work, plan):
     shutil.copytree(ROOT / "tests/fsh", work / "input/fsh/negative")
     shutil.copy(ROOT / "input/sushi-ignoreWarnings.txt", work / "input")
     shutil.copy(ROOT / "sushi-config.yaml", work)
-    subprocess.run(["sushi", "."], cwd=work, check=True)
+    # npm installs a .cmd launcher on Windows. Resolve it before changing cwd.
+    sushi = shutil.which("sushi")
+    if not sushi:
+        sys.exit("SUSHI wurde im PATH nicht gefunden.")
+    subprocess.run([sushi, "."], cwd=work, check=True)
     resources = {}
     generated = work / "fsh-generated/resources"
     for _, name in plan:
@@ -47,7 +53,26 @@ def prepare(work, plan):
     (data / "profileResources.json").write_text(json.dumps(resources), encoding="utf-8")
 
 
-def results(work, plan):
+def update_archive(archive, html):
+    # Stage beside the original so replacement stays on the same filesystem.
+    # Close all handles before replacing the file (required on Windows).
+    entry = "site/" + PAGE
+    staged = archive.with_name(f".{archive.name}.{uuid4().hex}.tmp")
+    try:
+        with ZipFile(archive) as source, ZipFile(staged, "w") as target:
+            target.comment = source.comment
+            original = source.getinfo(entry)
+            for info in source.infolist():
+                if info.filename != entry:
+                    with source.open(info) as reader, target.open(info, "w") as writer:
+                        shutil.copyfileobj(reader, writer)
+            target.writestr(original, html.encode("utf-8"))
+        staged.replace(archive)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
+def results(plan):
     report = dict(cases(TESTS / "tests.out.json"))
     if not plan or report.keys() != plan.keys():
         sys.exit("Testplan und Publisher-Ergebnisse stimmen nicht überein.")
@@ -72,20 +97,23 @@ def results(work, plan):
         messages = "".join(f"<li>{escape(text)}</li>" for text in errors)
         details = f"<p>Gemeldete Fehler</p><ul>{messages}</ul>" if errors else "<p>Keine Fehler gemeldet.</p>"
         html = html.replace(marker, f"<strong>{status}</strong>").replace(issues, details)
-    page.write_text(html, encoding="utf-8")
     archive = ROOT / "output/full-ig.zip"
     if archive.exists():
-        target = work / "site" / PAGE
-        target.parent.mkdir(parents=True)
-        shutil.copy(page, target)
-        subprocess.run(["zip", "-q", archive, "site/" + PAGE], cwd=work, check=True)
+        update_archive(archive, html)
+    page.write_bytes(html.encode("utf-8"))
     if failed:
         sys.exit("Fehlgeschlagene Profiltests: " + ", ".join(failed))
 
 
 if __name__ == "__main__":
-    commands = {"prepare": prepare, "results": results}
-    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+    if len(sys.argv) != 2 or sys.argv[1] not in ("prepare", "results"):
         sys.exit("Usage: profile-tests.py prepare|results")
-    with tempfile.TemporaryDirectory() as directory:
-        commands[sys.argv[1]](Path(directory), dict(cases(TESTS / "tests.json")))
+    plan = dict(cases(TESTS / "tests.json"))
+    if sys.argv[1] == "prepare":
+        # Keep failed builds available for inspection until the next run.
+        if BUILD.exists():
+            shutil.rmtree(BUILD)
+        prepare(BUILD, plan)
+        shutil.rmtree(BUILD)
+    else:
+        results(plan)

@@ -52,13 +52,16 @@ Der lokale Build läuft mit `fhirscripts build pipeline`. Die CI verwendet diese
 zwei Aufrufe von [scripts/profile-tests.py](scripts/profile-tests.py).
 
 1. `python3 scripts/profile-tests.py prepare` kompiliert die Testfälle mit SUSHI
-   in einem temporären Verzeichnis. Die im Testplan aufgeführten JSON-Dateien
+   unter `build/profile-tests/`. Nach erfolgreicher Generierung wird dieser
+   Unterordner gelöscht. Bei Fehlern bleibt er bis zum nächsten `prepare` erhalten.
+   Git ignoriert `/build/`. Die im Testplan aufgeführten JSON-Dateien
    werden nach `tests/profiles/` kopiert und für Liquid unter `input/data/` bereitgestellt. Für die XML-Ansicht nutzt
    `scripts/ProfileXml.java` die FHIR-R4-Bibliothek aus `input-cache/publisher.jar`
    und prüft das Ergebnis durch erneutes Einlesen. Dafür wird ein JDK ab 17 benötigt.
 2. Der IG Publisher validiert die Testfälle und schreibt `tests/profiles/tests.out.json`.
 3. `python3 scripts/profile-tests.py results` ergänzt Status und Fehlermeldungen
-   in `output/de/negative-examples.html` sowie in `output/full-ig.zip` (benötigt `zip`).
+   in `output/de/negative-examples.html` sowie in `output/full-ig.zip`.
+   Python aktualisiert das Archiv mit `zipfile`. Ein externes ZIP-Programm entfällt.
    Bei abweichender Gültigkeit schlägt der Schritt fehl.
 
 `valid: false` prüft die Ungültigkeit. Der angegebene Constraint-Key dient der

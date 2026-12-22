@@ -17,3 +17,4 @@ tests/profiles/*-INV*.json
 input/data/profileTests.json
 input/data/profileResources.json
 __pycache__/
+/build/
