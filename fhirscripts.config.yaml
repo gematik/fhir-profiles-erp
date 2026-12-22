@@ -12,7 +12,7 @@ build:
     - shell: ./scripts/generate-heading-links-js.sh
     - sushi
     - shell: ./scripts/check-dosage-text.sh
+    - shell: python3 scripts/profile-tests.py prepare
     - igpub
+    - shell: python3 scripts/profile-tests.py results
     - igpub_qa
-    - shell: python3 scripts/generate-negative-example-matrix.py fsh-generated/resources input/includes
-    - shell: python3 scripts/check-negative-examples.py --resources fsh-generated/resources --qa output/qa.xml

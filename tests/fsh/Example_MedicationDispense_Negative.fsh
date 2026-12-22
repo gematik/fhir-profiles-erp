@@ -25,7 +25,7 @@ Description: "Gezielter Negativtest fuer workflow-dosageExtensionBeiDosierung; d
 * medicationReference = Reference(SumatripanMedication)
 * dosageInstruction[+].text = "Dosage test"
 
-Instance: INV-C-DosageDoseValueNotNegative-Dispense
+Instance: INV-C-DosageDoseValuePositive
 InstanceOf: GEM_ERP_PR_MedicationDispense
 Usage: #example
 Title: "Invalid (Dispense): negative dose"
@@ -46,7 +46,7 @@ Description: "doseQuantity.value -1"
     * when = #MORN
   * doseAndRate.doseQuantity = -1 $kbv-dosiereinheit#1 "Stück"
 
-Instance: INV-C-TimingBoundsDurationPositive-Request
+Instance: INV-C-TimingValuesPositive
 InstanceOf: GEM_ERP_PR_MedicationDispense
 Usage: #example
 Title: "Invalid (Request): negative duration"

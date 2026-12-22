@@ -1,0 +1,91 @@
+<style>
+.profile-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 4px;
+}
+.profile-controls button {
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 9px;
+  color: #435568;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+}
+.profile-controls .formats {
+  display: inline-flex;
+  border: 1px solid #d5dee6;
+  border-radius: 6px;
+  background: #f2f5f8;
+  padding: 2px;
+  gap: 2px;
+}
+.profile-controls .formats button { min-width: 62px; }
+.profile-controls button:hover { background: #e3ebf2; color: #183f63; }
+.profile-controls button:focus-visible { outline: 2px solid #175d94; outline-offset: 2px; }
+.profile-controls button[aria-expanded="true"] { color: #124e7c; font-weight: 700; }
+.profile-controls .formats button[aria-expanded="true"] {
+  background: white;
+  box-shadow: 0 1px 3px #153d6026, inset 0 -2px #2372a5;
+}
+.profile-controls .formats button[aria-expanded="true"]::before { content: "✓ "; }
+.profile-controls .issues::before { content: "▸ "; }
+.profile-controls .issues[aria-expanded="true"]::before { content: "▾ "; }
+</style>
+{% for profile in site.data.profileTests.profiles %}
+{% assign name = profile.url | split: "/" | last %}
+{% for resource in site.data.resources %}
+{% if resource[1].url == profile.url %}
+<h3><a href="{{ resource[1].path | escape }}">{{ name | escape }}</a></h3>
+{% break %}
+{% endif %}
+{% endfor %}
+<table class="grid" style="width:100%; table-layout:fixed; overflow-wrap:anywhere">
+<thead>
+<tr><th scope="col" style="width:50%">Negativbeispiel</th><th scope="col" style="width:32%">Erwartete Invariante</th><th scope="col">Testergebnis</th></tr>
+</thead>
+<tbody>
+{% for test in profile.tests %}
+{% assign description = test.description | split: " – " %}
+{% capture number %}{% increment profile_index %}{% endcapture %}
+{% assign instance = site.data.profileResources[test.source] %}
+<tr>
+<td>{{ description.last | escape }}</td>
+<td><code style="white-space:normal; overflow-wrap:anywhere">{{ description.first | escape }}</code></td>
+<td><strong id="test-{{ number }}">Ergebnis ausstehend</strong></td>
+</tr>
+<tr>
+<td colspan="3" style="padding:8px 10px 12px">
+<div class="profile-controls">
+{% assign panels = "Fehlermeldungen,JSON,XML" | split: "," %}
+{% for panel in panels %}
+{% if forloop.index == 2 %}<div class="formats" role="group" aria-label="Ressourcenformat">{% endif %}
+<button type="button" class="{% if forloop.first %}issues {% endif %}collapsed" data-toggle="collapse"{% unless forloop.first %} data-parent="#formats-{{ number }}"{% endunless %} data-target="#panel-{{ number }}-{{ forloop.index }}" aria-expanded="false" aria-controls="panel-{{ number }}-{{ forloop.index }}" aria-label="{{ panel }} für Testfall {{ number | plus: 1 }} ein- oder ausblenden">{{ panel }}</button>
+{% endfor %}
+</div>
+</div>
+<div class="collapse" id="panel-{{ number }}-1">
+<div id="issues-{{ number }}"></div>
+</div>
+<div id="formats-{{ number }}">
+<div class="panel" style="padding:0; margin:0; border:0; box-shadow:none">
+<div class="collapse" id="panel-{{ number }}-2">
+<pre style="white-space:pre; overflow-x:auto"><code class="language-json">{{ instance.json | escape }}</code></pre>
+</div>
+<div class="collapse" id="panel-{{ number }}-3">
+<pre style="white-space:pre; overflow-x:auto"><code class="language-xml">{{ instance.xml | escape }}</code></pre>
+</div>
+</div>
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endfor %}
